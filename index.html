@@ -354,7 +354,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.72);padding:44px 0}
 (function(){
  var box=document.getElementById('stella');if(!box)return;
  var G={L:{cx:704.0,cy:949.3,rx:126.6,ry:99.6,ix:684.8,iy:940.1,r:106.7},R:{cx:1399.5,cy:931.6,rx:118.0,ry:95.3,ix:1383.1,iy:930.1,r:105.2}};
- var MAXX=24,MAXY=10,N=2048,S=1,orb=document.querySelector('.sh-orbit'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var MAXX=24,MAXY=24,N=2048,S=1,orb=document.querySelector('.sh-orbit'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  var eyes=[].map.call(box.querySelectorAll('.sh-eye'),function(el){return {el:el,img:el.querySelector('img'),g:G[el.getAttribute('data-k')]}});
  var tgt={x:0,y:0},cur={x:0,y:0},last=0,t0=performance.now();
  function px(v){return v*S+'px'}
