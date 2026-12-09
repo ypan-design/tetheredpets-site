@@ -409,7 +409,11 @@ body{top:0!important}
  mq.onchange=place;place();
  function aim(x,y){var r=box.getBoundingClientRect();if(!r.width||open)return;var cx=r.left+r.width*.5,cy=r.top+r.height*.46;
   tgt.x=Math.max(-1,Math.min(1,(x-cx)/Math.max(innerWidth*.35,1)));tgt.y=Math.max(-1,Math.min(1,(y-cy)/Math.max(Math.max(cy,innerHeight-cy)*.8,1)));last=performance.now();}
- addEventListener('pointermove',function(e){if(e.pointerType==='mouse')aim(e.clientX,e.clientY)},{passive:true});
+ addEventListener('pointermove',function(e){aim(e.clientX,e.clientY)},{passive:true});
+ // phones and iPads: follow taps and finger drags (touch events keep firing while the page scrolls)
+ addEventListener('pointerdown',function(e){aim(e.clientX,e.clientY)},{passive:true});
+ function onTouch(e){var t=e.touches&&e.touches[0];if(t)aim(t.clientX,t.clientY)}
+ addEventListener('touchstart',onTouch,{passive:true});addEventListener('touchmove',onTouch,{passive:true});
  (function tick(now){
   if(!open){
    if(!reduce&&now-last>3000){var t=(now-t0)/1000;tgt.x=Math.sin(t*.6)*.85;tgt.y=Math.sin(t*.43+1)*.6}
