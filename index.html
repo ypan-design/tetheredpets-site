@@ -362,7 +362,9 @@ footer{background:var(--ink);color:rgba(255,255,255,.72);padding:44px 0}
   s.left=px(g.cx-g.rx);s.top=px(g.cy-g.ry);s.width=px(2*g.rx);s.height=px(2*g.ry);
   i.left=px(g.ix-g.r-(g.cx-g.rx));i.top=px(g.iy-g.r-(g.cy-g.ry));i.width=px(2*g.r);i.height=px(2*g.r);})}
  if(window.ResizeObserver){new ResizeObserver(layout).observe(box)}else{addEventListener('resize',layout)}layout();
- function aim(x,y){var r=box.getBoundingClientRect();if(!r.width)return;var cx=r.left+r.width*.5,cy=r.top+r.height*.46,dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy)||1,k=Math.min(1,d/(r.width*.45));tgt.x=dx/d*k;tgt.y=dy/d*k;last=performance.now();}
+ function aim(x,y){var r=box.getBoundingClientRect();if(!r.width)return;var cx=r.left+r.width*.5,cy=r.top+r.height*.46;
+  // each axis on its own, so a corner pushes both all the way (top-right = up and right)
+  tgt.x=Math.max(-1,Math.min(1,(x-cx)/Math.max(innerWidth*.35,1)));tgt.y=Math.max(-1,Math.min(1,(y-cy)/Math.max(Math.max(cy,innerHeight-cy)*.8,1)));last=performance.now();}
  addEventListener('pointermove',function(e){aim(e.clientX,e.clientY)},{passive:true});
  addEventListener('pointerdown',function(e){aim(e.clientX,e.clientY)},{passive:true});
  (function tick(now){
