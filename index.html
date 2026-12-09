@@ -120,6 +120,68 @@ footer{background:var(--ink);color:rgba(255,255,255,.72);padding:44px 0}
  .note .wrap{align-items:flex-start}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* ==== Stella hero ==== */
+.sh{padding:14px 14px 0}
+.sh-card{position:relative;overflow:hidden;color:#fff;border-radius:32px;height:clamp(640px,calc(100svh - 28px),900px);background:radial-gradient(46% 64% at 50% 58%,#7FB0C7,#6FA7C4 42%,#5A98BC 72%,#3F87B2);box-shadow:0 30px 70px -30px rgba(20,50,80,.55)}
+.sh-nav{position:absolute;left:20px;right:20px;top:18px;z-index:6;display:flex;align-items:center;gap:10px}
+.sh-me{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:url(assets/stella_face.jpg) center/cover;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.sh-pills{display:flex;gap:8px}
+.sh-pill{display:flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.06em;color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);white-space:nowrap;transition:background .2s}
+.sh-pill:hover{background:rgba(255,255,255,.28)}
+.sh-pill.on{background:#fff;color:var(--ink)}
+.sh-brand{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;text-decoration:none}
+.sh-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.sh-stella{position:absolute;left:50%;bottom:0;height:min(97%,62vw);aspect-ratio:1;transform:translateX(-50%);z-index:1}
+.sh-stella>img{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:radial-gradient(50% 58% at 50% 60%,#000 66%,transparent 99%);mask-image:radial-gradient(50% 58% at 50% 60%,#000 66%,transparent 99%)}
+.sh-eye{position:absolute;border-radius:50%;overflow:hidden;-webkit-mask-image:radial-gradient(closest-side,#000 88%,transparent 100%);mask-image:radial-gradient(closest-side,#000 88%,transparent 100%)}
+.sh-eye img{position:absolute;display:block;will-change:transform}
+.sh-eye::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% -8%,rgba(20,10,5,.42),rgba(20,10,5,0) 62%);pointer-events:none}
+.sh-left{position:absolute;left:clamp(24px,4.5vw,64px);top:50%;transform:translateY(-54%);z-index:3;width:min(500px,37vw)}
+.sh-left h1{margin:16px 0 0;font-family:'Fredoka',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(40px,4.3vw,66px);line-height:.92;letter-spacing:-.01em;color:#FFF4DF;text-shadow:0 6px 30px rgba(20,50,80,.25)}
+.sh-left p{margin:20px 0 0;max-width:36ch;font-size:16px;line-height:1.55;font-weight:700;color:rgba(255,255,255,.93)}
+.sh-cta{position:absolute;left:clamp(24px,4.5vw,64px);bottom:clamp(24px,5vh,56px);z-index:3;display:flex;gap:14px;align-items:center}
+.sh-go{display:flex;align-items:center;gap:16px;min-height:64px;padding:0 26px 0 30px;border-radius:32px;background:var(--navy);color:#fff;text-decoration:none;font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px;letter-spacing:.03em;box-shadow:0 14px 30px -10px rgba(7,9,26,.6);transition:transform .25s}
+.sh-go:hover{transform:translateY(-2px)}
+.sh-go svg{width:24px;height:24px;stroke:#fff;stroke-width:2;fill:none}
+.sh-how{display:flex;align-items:center;gap:12px;min-height:64px;padding:0 22px 0 7px;border-radius:32px;border:1.5px solid rgba(255,255,255,.7);color:#fff;text-decoration:none;font-family:'Fredoka',sans-serif;font-weight:600;font-size:13px;letter-spacing:.04em;line-height:1.1;transition:background .2s}
+.sh-how:hover{background:rgba(255,255,255,.12)}
+.sh-how i{width:50px;height:50px;border-radius:50%;background:var(--sun);display:grid;place-items:center}
+.sh-how i svg{width:16px;height:16px;fill:var(--ink)}
+.sh-orbit{position:absolute;left:63%;top:12%;width:80px;height:80px;border-radius:50%;border:2px solid rgba(255,255,255,.85);z-index:2;pointer-events:none}
+.sh-orbit::after{content:"";position:absolute;left:50%;top:50%;width:15px;height:15px;margin:-7.5px;border-radius:50%;background:#fff;transform:translate(var(--ox,0px),var(--oy,0px))}
+.sh-ring{position:absolute;left:43.5%;bottom:clamp(18px,4vh,40px);width:146px;height:146px;z-index:3;display:block;color:#fff}
+.sh-ring svg.t{position:absolute;inset:0;width:100%;height:100%;animation:shspin 24s linear infinite}
+.sh-ring svg.t text{font-family:'Fredoka',sans-serif;font-weight:600;font-size:11px;letter-spacing:.34em;fill:rgba(255,255,255,.9)}
+.sh-ring svg.a{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;stroke:#fff;stroke-width:2;fill:none;transition:transform .3s}
+.sh-ring:hover svg.a{transform:translate(3px,3px)}
+@keyframes shspin{to{transform:rotate(360deg)}}
+.sh-zip{position:absolute;right:clamp(24px,3.5vw,52px);top:24%;z-index:3;width:min(300px,26vw)}
+.sh-zip b{display:block;font-family:'Fredoka',sans-serif;font-weight:700;font-size:19px;line-height:1.15}
+.sh-zip small{display:block;margin:6px 0 12px;font-size:13.5px;font-weight:700;color:rgba(255,255,255,.86)}
+.sh-zip .zipbar{padding:5px 5px 5px 16px}
+.sh-zip .zip-res,.sh-zip .zip-err{margin-top:10px;font-size:13px;line-height:1.45;font-weight:700;color:#fff;background:rgba(7,9,26,.28);border-radius:14px;padding:10px 12px}
+.sh-zip .zip-res a{color:var(--sun)}
+.sh-cards{position:absolute;right:-22px;bottom:16px;z-index:3;display:flex;gap:14px}
+.sh-c{position:relative;width:204px;height:204px;border-radius:24px;overflow:hidden;color:#fff;text-decoration:none;padding:16px 14px;display:flex;flex-direction:column;background:linear-gradient(160deg,rgba(255,255,255,.24),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .3s}
+.sh-c:hover{transform:translateY(-4px)}
+.sh-c .ph{position:absolute;right:0;top:0;bottom:0;width:54%;background-size:cover;background-position:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 42%);mask-image:linear-gradient(90deg,transparent,#000 42%)}
+.sh-c .px{position:absolute;right:10px;bottom:46px;width:74px;height:74px}
+.sh-c b{position:relative;font-family:'Fredoka',sans-serif;font-weight:700;font-size:17px;line-height:1.1;max-width:62%}
+.sh-c small{position:relative;margin-top:6px;font-size:12px;font-weight:700;line-height:1.3;max-width:60%;color:rgba(255,255,255,.92)}
+.sh-c em{position:relative;margin-top:auto;align-self:flex-start;font-style:normal;font-family:'Fredoka',sans-serif;font-weight:700;font-size:11px;letter-spacing:.06em;color:var(--ink);background:#fff;border-radius:16px;padding:8px 13px}
+@media (max-width:1180px){.sh-cards{display:none}.sh-zip{top:auto;bottom:clamp(24px,5vh,56px)}}
+@media (max-width:860px){
+  .sh{padding:8px 8px 0}.sh-card{border-radius:24px;height:auto;min-height:calc(100svh - 16px);display:flex;flex-direction:column;padding:84px 20px 0}
+  .sh-pills,.sh-right .sh-pill,.sh-orbit,.sh-ring{display:none}
+  .sh-nav{left:14px;right:14px;gap:8px}.sh-right .btn{white-space:nowrap;padding:9px 12px;font-size:11px}.sh-brand .wordmark{font-size:13px}
+  .sh-brand{position:static;transform:none}
+  .sh-left{position:static;transform:none;width:auto}.sh-left h1{font-size:clamp(40px,11vw,60px)}.sh-left p{font-size:15px}
+  .sh-zip{position:static;width:auto;margin-top:18px}
+  .sh-cta{position:static;margin-top:18px;flex-wrap:wrap}.sh-go{min-height:56px;font-size:16px}.sh-how{min-height:56px}
+  .sh-stella{position:relative;left:auto;transform:none;align-self:center;height:auto;width:min(110vw,560px);margin:8px -20px 0;flex:none}
+}
+@media (prefers-reduced-motion:reduce){.sh-ring svg.t{animation:none}}
+/* ==== /Stella hero ==== */
 </style>
 </head>
 <body>
@@ -128,45 +190,58 @@ footer{background:var(--ink);color:rgba(255,255,255,.72);padding:44px 0}
  <symbol id="chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<header class="nav">
- <div class="wrap nav-in">
-  <a class="brand" href="#top" aria-label="Tethered Pet home"><svg width="40" height="40" shape-rendering="crispEdges" aria-hidden="true"><use href="#dog"/></svg><span class="wordmark">TETHERED<span>PETS</span></span></a>
-  <nav class="menu" aria-label="Main">
-   <a class="pill" href="#how">HOW IT WORKS</a>
-   <a class="pill" href="#rescues">FOR RESCUES</a>
-   <a class="pill" href="#contact">CONTACT</a>
-  </nav>
-  <a class="btn btn-sun btn-sm" href="#rescues">PARTNER WITH US</a>
- </div>
-</header>
-
 <main id="top">
- <section class="hero" style="padding:0">
-  <div class="wrap hero-grid">
-   <div>
+ <section class="sh" aria-label="Tethered Pet">
+  <div class="sh-card">
+   <nav class="sh-nav" aria-label="Main">
+    <a class="sh-me" href="#why" aria-label="Meet Stella"></a>
+    <div class="sh-pills"><a class="sh-pill on" href="#top" aria-current="page">HOME</a><a class="sh-pill" href="#how">HOW IT WORKS</a><a class="sh-pill" href="#rescues">FOR RESCUES</a></div>
+    <a class="sh-brand" href="#top" aria-label="Tethered Pet home"><svg width="38" height="38" shape-rendering="crispEdges" aria-hidden="true"><use href="#dog"/></svg><span class="wordmark">TETHERED<span>PETS</span></span></a>
+    <div class="sh-right"><a class="sh-pill" href="#contact">CONTACT</a><a class="btn btn-sun btn-sm" href="#rescues">PARTNER WITH US</a></div>
+   </nav>
+
+   <div class="sh-left">
     <div class="eyebrow"><span class="tick"><svg width="12" height="12" style="color:#1B2440"><use href="#chk"/></svg></span>NEW &middot; STARTING IN SOUTHERN CALIFORNIA</div>
     <h1>One rescue dog.<br>Their whole story.</h1>
-    <p class="hero-p">Tethered Pet features adoptable dogs from shelters and rescues, one at a time. Each story is written from the rescue's own public listing, and when you're ready to adopt, you go straight to the rescue.</p>
-    <div class="hero-cta">
-     <a class="btn btn-sun" href="#rescues">FOR SHELTERS &amp; RESCUES</a>
-     <a class="btn btn-ghost" href="#how">HOW IT WORKS</a>
-    </div>
+    <p>Tethered Pet features adoptable dogs from shelters and rescues, one at a time. Each story is written from the rescue's own public listing, and when you're ready to adopt, you go straight to the rescue.</p>
    </div>
-   <div class="stage">
-    <svg class="pup" shape-rendering="crispEdges" role="img" aria-label="Tethered Pet's pixel dog mascot"><use href="#dog"/></svg>
-    <div class="zipwrap">
-     <div class="zip-kicker">ARE WE IN YOUR AREA YET?</div>
-     <form class="zipbar" id="zipform" autocomplete="off" novalidate>
-      <label class="sr" for="zip">ZIP code</label>
-      <input id="zip" name="zip" type="text" inputmode="numeric" maxlength="5" placeholder="Enter your ZIP code">
-      <button class="btn btn-dark btn-sm" type="submit">CHECK</button>
-     </form>
-     <div class="zip-err" id="ziperr" role="alert" hidden>Enter a 5-digit ZIP code</div>
-     <div class="zip-res" id="zipres" aria-live="polite" hidden></div>
-    </div>
+
+   <div class="sh-stella" id="stella" role="img" aria-label="Stella, one of the two rescue dogs behind Tethered Pet, in a purple sweater, watching your pointer">
+    <img src="assets/stella_base.jpg" alt="" width="2048" height="2048">
+    <div class="sh-eye" data-k="L"><img src="assets/irisL.png" alt=""></div>
+    <div class="sh-eye" data-k="R"><img src="assets/irisR.png" alt=""></div>
+   </div>
+   <span class="sh-orbit" aria-hidden="true"></span>
+
+   <div class="sh-cta">
+    <a class="sh-go" href="#rescues">FOR SHELTERS &amp; RESCUES <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a>
+    <a class="sh-how" href="#how"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i><span>HOW IT<br>WORKS</span></a>
+   </div>
+
+   <a class="sh-ring" href="#why" aria-label="Meet Stella">
+    <svg class="t" viewBox="0 0 146 146" aria-hidden="true"><defs><path id="shp" d="M73,73 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs><text><textPath href="#shp">MEET STELLA &#183; MEET STELLA &#183;</textPath></text></svg>
+    <svg class="a" viewBox="0 0 44 44" aria-hidden="true"><path d="M12 12l20 20M32 14v18H14"/></svg>
+   </a>
+
+   <div class="sh-zip">
+    <b>Are we in your area yet?</b>
+    <small>We're starting in Southern California.</small>
+    <form class="zipbar" id="zipform" autocomplete="off" novalidate>
+     <label class="sr" for="zip">ZIP code</label>
+     <input id="zip" name="zip" type="text" inputmode="numeric" maxlength="5" placeholder="Enter your ZIP code">
+     <button class="btn btn-dark btn-sm" type="submit">CHECK</button>
+    </form>
+    <div class="zip-err" id="ziperr" role="alert" hidden>Enter a 5-digit ZIP code</div>
+    <div class="zip-res" id="zipres" aria-live="polite" hidden></div>
+   </div>
+
+   <div class="sh-cards">
+    <a class="sh-c" href="#why"><span class="ph" style="background-image:url(assets/stella_card.jpg)"></span><b>Meet Stella</b><small>One of the two rescue dogs behind Tethered Pet</small><em>GO</em></a>
+    <a class="sh-c" href="#rescues"><svg class="px" shape-rendering="crispEdges" aria-hidden="true"><use href="#dog"/></svg><b>Rescues, say hello</b><small>Free for shelters. Your dogs, your adoptions.</small><em>GO</em></a>
    </div>
   </div>
  </section>
+
 
  <div class="note">
   <div class="wrap">
@@ -188,7 +263,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.72);padding:44px 0}
   </div>
  </section>
 
- <section class="why">
+ <section class="why" id="why">
   <div class="wrap why-grid">
    <div class="why-art"><svg width="110" height="110" shape-rendering="crispEdges" aria-hidden="true"><use href="#dog"/></svg></div>
    <div>
@@ -272,6 +347,31 @@ footer{background:var(--ink);color:rgba(255,255,255,.72);padding:44px 0}
    : 'Not yet. We\'re starting in Southern California and growing outward from there, so '+v+' isn\'t covered yet. If you know a rescue that would like to be featured, they can reach us at '+mail+'.';
   res.hidden=false;
  });
+})();
+</script>
+<script>
+// Stella's eyes follow the pointer (real irises cut from the photo slide inside each eye)
+(function(){
+ var box=document.getElementById('stella');if(!box)return;
+ var G={L:{cx:704.0,cy:949.3,rx:126.6,ry:99.6,ix:684.8,iy:940.1,r:106.7},R:{cx:1399.5,cy:931.6,rx:118.0,ry:95.3,ix:1383.1,iy:930.1,r:105.2}};
+ var MAXX=24,MAXY=10,N=2048,S=1,orb=document.querySelector('.sh-orbit'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var eyes=[].map.call(box.querySelectorAll('.sh-eye'),function(el){return {el:el,img:el.querySelector('img'),g:G[el.getAttribute('data-k')]}});
+ var tgt={x:0,y:0},cur={x:0,y:0},last=0,t0=performance.now();
+ function px(v){return v*S+'px'}
+ function layout(){S=box.clientWidth/N;eyes.forEach(function(e){var g=e.g,s=e.el.style,i=e.img.style;
+  s.left=px(g.cx-g.rx);s.top=px(g.cy-g.ry);s.width=px(2*g.rx);s.height=px(2*g.ry);
+  i.left=px(g.ix-g.r-(g.cx-g.rx));i.top=px(g.iy-g.r-(g.cy-g.ry));i.width=px(2*g.r);i.height=px(2*g.r);})}
+ if(window.ResizeObserver){new ResizeObserver(layout).observe(box)}else{addEventListener('resize',layout)}layout();
+ function aim(x,y){var r=box.getBoundingClientRect();if(!r.width)return;var cx=r.left+r.width*.5,cy=r.top+r.height*.46,dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy)||1,k=Math.min(1,d/(r.width*.45));tgt.x=dx/d*k;tgt.y=dy/d*k;last=performance.now();}
+ addEventListener('pointermove',function(e){aim(e.clientX,e.clientY)},{passive:true});
+ addEventListener('pointerdown',function(e){aim(e.clientX,e.clientY)},{passive:true});
+ (function tick(now){
+  if(!reduce&&now-last>3000){var t=(now-t0)/1000;tgt.x=Math.sin(t*.6)*.85;tgt.y=Math.sin(t*.43+1)*.6}
+  cur.x+=(tgt.x-cur.x)*(reduce?1:.14);cur.y+=(tgt.y-cur.y)*(reduce?1:.14);
+  var tr='translate('+(cur.x*MAXX*S).toFixed(2)+'px,'+(cur.y*MAXY*S).toFixed(2)+'px)';
+  eyes.forEach(function(e){e.img.style.transform=tr});
+  if(orb){orb.style.setProperty('--ox',(cur.x*20).toFixed(1)+'px');orb.style.setProperty('--oy',(cur.y*20).toFixed(1)+'px')}
+  requestAnimationFrame(tick)})(performance.now());
 })();
 </script>
 </body>
