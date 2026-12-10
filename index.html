@@ -271,6 +271,17 @@ body{top:0!important}
 .af-hp{position:absolute;left:-9999px;opacity:0}
 .af-note{font-size:13px;opacity:.75}
 .af-err{color:#b3123f;font-weight:800;font-size:14px;min-height:18px}
+.tp-dock .m a{display:block;padding:10px 12px;border-radius:9px;color:#fff;opacity:.85;text-decoration:none;font:600 14px/1 'Nunito',sans-serif}
+.tp-dock .m a:hover{opacity:1;background:rgba(255,255,255,.1)}
+.cf{max-width:620px;margin-top:28px;display:grid;gap:10px}
+.cf label{font-family:'Fredoka',sans-serif;font-weight:600;font-size:14px;letter-spacing:.03em;color:#fff}
+.cf input[type=email],.cf textarea{width:100%;box-sizing:border-box;font:16px Nunito,sans-serif;font-weight:700;padding:13px 16px;border:0;border-radius:16px;background:#fff;color:var(--ink)}
+.cf textarea{min-height:130px;resize:vertical}
+.cf input:focus,.cf textarea:focus{outline:3px solid var(--sun)}
+.cf .btn{justify-self:start;margin-top:6px}
+.cf .cf-msg{font-weight:800;font-size:15px;min-height:20px;color:#fff}
+.cf .cf-msg.err{color:#ffd1dc}
+.cf-hp{position:absolute;left:-9999px;opacity:0}
 /* ==== /Adopt flow ==== */
 /* ==== /Meet the dogs ==== */
 </style>
@@ -289,7 +300,7 @@ body{top:0!important}
     <a class="sh-me" href="#why" aria-label="Meet Stella"></a>
     <div class="sh-pills"><a class="sh-pill on" href="#top" aria-current="page">HOME</a><a class="sh-pill" href="#how">HOW IT WORKS</a><a class="sh-pill" href="#rescues">FOR RESCUES</a></div>
     <a class="sh-brand" href="#top" aria-label="Tethered Pet home"><svg width="38" height="38" shape-rendering="crispEdges" aria-hidden="true"><use href="#dog"/></svg><span class="wordmark">TETHERED<span>PETS</span></span></a>
-    <div class="sh-right"><a class="sh-pill" href="#contact">CONTACT</a><a class="btn btn-sun btn-sm" href="#rescues">PARTNER WITH US</a><div class="tp-dock notranslate" translate="no"><div class="w"><button type="button" class="b" id="tpLangB" aria-haspopup="true" aria-expanded="false" aria-controls="tpLangM" aria-label="Choose language"><svg class="globe" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2.3 3.2 4.8 3.2 7.5s-1 5.2-3.2 7.5M10 2.5C7.8 4.8 6.8 7.3 6.8 10s1 5.2 3.2 7.5"/></svg><span id="tpLangCur">EN</span></button><div class="m" id="tpLangM" role="menu" hidden><button type="button" role="menuitemradio" data-l="en" lang="en">English</button><button type="button" role="menuitemradio" data-l="zh-CN" lang="zh">中文</button><button type="button" role="menuitemradio" data-l="es" lang="es">Español</button></div></div><!--IG--></div></div>
+    <div class="sh-right"><a class="sh-pill" href="#contact">CONTACT</a><a class="btn btn-sun btn-sm" href="#rescues">PARTNER WITH US</a><div class="tp-dock notranslate" translate="no"><div class="w"><button type="button" class="b" id="tpLangB" aria-haspopup="true" aria-expanded="false" aria-controls="tpLangM" aria-label="Choose language"><svg class="globe" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2.3 3.2 4.8 3.2 7.5s-1 5.2-3.2 7.5M10 2.5C7.8 4.8 6.8 7.3 6.8 10s1 5.2 3.2 7.5"/></svg><span id="tpLangCur">EN</span></button><div class="m" id="tpLangM" role="menu" hidden><button type="button" role="menuitemradio" data-l="en" lang="en">English</button><button type="button" role="menuitemradio" data-l="zh-CN" lang="zh">中文</button><button type="button" role="menuitemradio" data-l="es" lang="es">Español</button></div></div><div class="w"><button type="button" class="b ic" id="tpSocB" aria-haspopup="true" aria-expanded="false" aria-controls="tpSocM" aria-label="Follow Tethered Pets on social media"><svg class="line" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="4.5"/><circle cx="10" cy="10" r="3.6"/><circle class="dot" cx="14.6" cy="5.4" r="1.05"/></svg></button><div class="m" id="tpSocM" role="menu" hidden><a role="menuitem" href="https://www.instagram.com/tetheredpets/" target="_blank" rel="noopener">Instagram</a><a role="menuitem" href="https://www.facebook.com/profile.php?id=1398799613326218" target="_blank" rel="noopener">Facebook</a></div></div></div></div>
    </nav>
 
    <div class="sh-left" id="shleft">
@@ -414,11 +425,16 @@ body{top:0!important}
   <div class="wrap">
    <div class="kicker">CONTACT</div>
    <h2>Say hello.</h2>
-   <p class="lede">Questions, a dog you'd like us to feature, or just want to know more? Email or call us.</p>
-   <div class="contact-card">
-    <div class="cc"><b>EMAIL</b><a href="mailto:ypan@tetheredpets.com">ypan@tetheredpets.com</a></div>
-    <div class="cc"><b>PHONE</b><a href="tel:+18184451984">818-445-1984</a></div>
-   </div>
+   <p class="lede">Questions about a dog, a rescue you'd like us to feature, or how Tethered Pet works? Send them here and they go straight to our inbox.</p>
+   <form class="cf" id="cform" novalidate>
+    <input class="cf-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label for="cf-e">Your email</label>
+    <input type="email" id="cf-e" name="email" required autocomplete="email" placeholder="you@example.com">
+    <label for="cf-q">Your questions</label>
+    <textarea id="cf-q" name="message" required placeholder="What would you like to know?"></textarea>
+    <button class="btn btn-sun" type="submit" id="cf-s">SEND MY QUESTIONS</button>
+    <div class="cf-msg" id="cf-msg" role="status" aria-live="polite"></div>
+   </form>
   </div>
  </section>
 </main>
@@ -523,7 +539,7 @@ body{top:0!important}
  var dock=document.querySelector('.tp-dock');if(!dock)return;
  function closeAll(){dock.querySelectorAll('.m').forEach(function(x){x.hidden=true});dock.querySelectorAll('.b').forEach(function(x){x.setAttribute('aria-expanded','false')})}
  function wire(b,m){b=document.getElementById(b);m=document.getElementById(m);if(!b||!m)return;b.addEventListener('click',function(e){e.stopPropagation();var o=m.hidden;closeAll();m.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o){var f=m.querySelector('button,a');if(f)f.focus()}})}
- wire('tpLangB','tpLangM');
+ wire('tpLangB','tpLangM');wire('tpSocB','tpSocM');
  document.addEventListener('click',function(e){if(!dock.contains(e.target))closeAll()});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
  function cur(){var m=document.cookie.match(/googtrans=\/en\/([^;]+)/);return m?decodeURIComponent(m[1]):'en'}
@@ -608,6 +624,20 @@ body{top:0!important}
   }
   paint();dlg.showModal();
  }
+})();
+</script>
+<script>
+(function(){var f=document.getElementById('cform');if(!f)return;
+ var EP='https://formsubmit.co/ajax/43f8b61d6e477570daf23d3d19fee19b',m=document.getElementById('cf-msg'),s=document.getElementById('cf-s');
+ f.addEventListener('submit',function(e){e.preventDefault();if(f._honey.value)return;
+  var em=f.email.value.trim(),q=f.message.value.trim();m.className='cf-msg';
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.className='cf-msg err';m.textContent='Please add a valid email so we can reply.';return}
+  if(!q){m.className='cf-msg err';m.textContent='Please add your question.';return}
+  s.disabled=true;s.textContent='SENDING...';m.textContent='';
+  fetch(EP,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Question from tetheredpets.com',_template:'table',_captcha:'false',_replyto:em,email:em,questions:q,page:location.href})})
+  .then(function(r){return r.json()}).then(function(j){
+   if(j&&(j.success==='true'||j.success===true)){f.reset();s.textContent='SENT';m.textContent='Thank you. We will email you back soon.'}
+   else throw 0}).catch(function(){s.disabled=false;s.textContent='SEND MY QUESTIONS';m.className='cf-msg err';m.innerHTML='Sorry, that did not send. Please email <a href="mailto:ypan@tetheredpets.com" style="color:#fff">ypan@tetheredpets.com</a>.'})});
 })();
 </script>
 </body>
