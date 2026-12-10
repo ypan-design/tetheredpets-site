@@ -282,6 +282,10 @@ body{top:0!important}
 .cf .cf-msg{font-weight:800;font-size:15px;min-height:20px;color:#fff}
 .cf .cf-msg.err{color:#ffd1dc}
 .cf-hp{position:absolute;left:-9999px;opacity:0}
+/* story: full portraits in her hero style (same soft edge), no cut-out look */
+.sh-stella .sh-cuts img,.sh-stella .sh-cuts img.on{left:0;bottom:auto;top:0;width:100%;height:100%;max-width:none;object-fit:cover;rotate:none;filter:none;transform:none;
+-webkit-mask-image:radial-gradient(50% 58% at 50% 60%,#000 66%,transparent 99%);mask-image:radial-gradient(50% 58% at 50% 60%,#000 66%,transparent 99%)}
+.sh-stella .sh-cuts::after{display:none}
 /* ==== /Adopt flow ==== */
 /* ==== /Meet the dogs ==== */
 </style>
@@ -329,11 +333,11 @@ body{top:0!important}
      <div class="sh-eye" data-k="R"><img src="assets/irisR.png" alt=""></div>
     </div>
     <div class="sh-cuts" id="stcuts" aria-hidden="true">
-     <img src="assets/cut3_shelter.webp" alt="" loading="lazy" style="--h:74%">
-     <img src="assets/cut3_p9.webp" alt="" loading="lazy">
-     <img src="assets/cut3_jacket.webp" alt="" loading="lazy" style="--h:84%">
-     <img src="assets/cut3_p0.webp" alt="" loading="lazy">
-     <img src="assets/cut3_p3.webp" alt="" loading="lazy">
+     <img src="assets/stella_s1.jpg" alt="" loading="lazy" width="1024" height="1024">
+     <img src="assets/story_p9.jpg" alt="" loading="lazy" width="1200" height="1200">
+     <img src="assets/story_p0.jpg" alt="" loading="lazy" width="1200" height="1200">
+     <img src="assets/story_p3.jpg" alt="" loading="lazy" width="1200" height="1200">
+     <img src="assets/stella_base.jpg" alt="" loading="lazy" width="2048" height="2048">
     </div>
    </div>
 
