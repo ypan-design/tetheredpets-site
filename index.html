@@ -239,6 +239,27 @@ body{top:0!important}
 .pc-cr{font-size:12px;opacity:.6;margin:0}
 @media(max-width:980px){.pgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.pets{padding:52px 0 24px}.pgrid{grid-template-columns:1fr}}
+
+/* ==== Adopt flow ==== */
+.af{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;position:fixed;inset:0;margin:0}
+.af::backdrop{background:rgba(27,36,64,.6)}
+.af:not([open]){display:none}
+.af-w{background:var(--cream);color:var(--ink);width:min(620px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;margin:12px auto;border:3px solid var(--ink);border-radius:20px;padding:22px 22px 20px;box-shadow:0 8px 0 var(--ink);position:relative;top:50%;transform:translateY(-50%)}
+.af-x{position:absolute;top:10px;right:12px;background:none;border:0;font:800 22px Fredoka,sans-serif;cursor:pointer;color:var(--ink)}
+.af-st{font:12px Silkscreen,monospace;letter-spacing:.08em;opacity:.7;margin:0 0 6px}
+.af h3{font-family:Fredoka,sans-serif;font-size:26px;margin:0 0 10px}
+.af p,.af li{font-size:15.5px;line-height:1.55}
+.af ul,.af ol{padding-left:20px;margin:8px 0 12px}
+.af-n{display:flex;gap:10px;margin-top:16px;justify-content:space-between}
+.af-n .btn{flex:1}
+.af label{display:block;font-weight:800;font-size:14px;margin:10px 0 4px}
+.af input[type=text],.af input[type=email],.af textarea{width:100%;box-sizing:border-box;font:16px Nunito,sans-serif;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)}
+.af .af-c{display:flex;gap:8px;align-items:flex-start;font-weight:600;font-size:13.5px;margin-top:12px}
+.af .af-c input{margin-top:3px}
+.af-hp{position:absolute;left:-9999px;opacity:0}
+.af-note{font-size:13px;opacity:.75}
+.af-err{color:#b3123f;font-weight:800;font-size:14px;min-height:18px}
+/* ==== /Adopt flow ==== */
 /* ==== /Meet the dogs ==== */
 </style>
 </head>
@@ -521,12 +542,47 @@ body{top:0!important}
   b.appendChild(el('p','',d.story));
   var t=el('div','pc-tags');d.tags.forEach(function(x){t.appendChild(el('span','',x))});b.appendChild(t);
   if(d.ask)b.appendChild(el('p','pc-ask',d.ask));
-  var box=el('div','pc-ct');box.hidden=true;box.id='ct-'+d.id;box.setAttribute('aria-live','polite');
-  box.innerHTML='<strong>'+CT.name+'</strong><br>Call <a href="tel:'+CT.tel.replace(/-/g,'')+'">'+CT.tel+'</a><br>Email <a href="mailto:'+CT.mail+'?subject='+encodeURIComponent('Interested in '+d.name)+'">'+CT.mail+'</a><br><a href="'+d.url+'" target="_blank" rel="noopener">See '+d.name+'\'s listing on Petfinder</a><small>Adoption happens directly with Paw Parent, through their own process.</small>';
-  var btn=el('button','btn btn-sun','I WANT TO MEET '+d.name.toUpperCase());btn.type='button';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls',box.id);
-  btn.onclick=function(){box.hidden=false;btn.hidden=true};
-  b.insertBefore(box,null);b.insertBefore(btn,null);
+  var btn=el('button','btn btn-sun','I WANT TO MEET '+d.name.toUpperCase());btn.type='button';
+  btn.onclick=function(){openAF(d)};
+  b.appendChild(btn);
   c.appendChild(ph);c.appendChild(b);g.appendChild(c)});
+
+ var ENDPOINT='https://formsubmit.co/ajax/ypan@tetheredpets.com';
+ var dlg=document.createElement('dialog');dlg.className='af';dlg.setAttribute('aria-label','Adoption request');document.body.appendChild(dlg);
+ dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function openAF(d){
+  var cat=d.kind==='cat',who=cat?'cat':'dog',N=esc(d.name),step=0;
+  var steps=[
+   '<p class="af-st">STEP 1 OF 4</p><h3>What to expect with '+N+'</h3><p>Adopting a rescue '+who+' is a real commitment, and it works a little differently from buying one. Before you reach out, here is what to be ready for:</p><ul><li>'+(d.pair?'<strong>'+N+' is listed as a pair.</strong> The rescue may want them to stay together. ':'')+'A new '+who+' often needs a few weeks to settle in, and may be shy, silly, or both.</li><li>Plan for a '+(cat?'quiet room and a litter box set-up':'regular walking, training, and patience')+' in the first weeks.</li><li>The rescue chooses the home. They may ask about your place, your household, and your plans, and they can say no.</li><li>Adoption happens directly with the rescue. Tethered Pet does not screen adopters, hold animals, or take fees.</li></ul>',
+   '<p class="af-st">STEP 2 OF 4</p><h3>About '+N+'</h3><p>'+esc(d.story)+'</p><p><strong>'+d.meta.map(esc).join(' · ')+'</strong></p>'+(d.tags.length?'<p>'+d.tags.map(esc).join(' · ')+'</p>':'')+(d.ask?'<p class="af-note">'+esc(d.ask)+'</p>':'')+'<p class="af-note">Photo: Paw Parent, via Petfinder.</p>',
+   '<p class="af-st">STEP 3 OF 4</p><h3>Paperwork and health to expect</h3><p>Paw Parent Animal Sanctuary typically goes through these steps. Details are confirmed by the rescue.</p><ol><li>Fill out an adoption application.</li><li>If approved, meet the '+who+'.</li><li>A home check, where the '+who+' is brought to your home.</li><li>Sign an adoption contract and pay the adoption fee to the rescue.</li><li>A two-week trial. If it is not a match, the fee is refunded; after that it is not.</li></ol><p>Ask the rescue to confirm '+N+'\'s vaccinations, spay or neuter status, microchip, and vet records, and bring a copy to your own vet. Have a photo ID and proof of address ready, and landlord permission if you rent.</p>'+(d.ask?'<p class="af-note">'+esc(d.ask)+'</p>':''),
+   '<p class="af-st">STEP 4 OF 4</p><h3>Ask to meet '+N+'</h3><p>Send us your details and we will email you from Tethered Pet. We stay in touch by email, and share the rescue\'s contact once you are ready to reach out.</p><form id="af-f" novalidate><input class="af-hp" type="text" name="_honey" tabindex="-1" autocomplete="off"><label for="af-n">Your name</label><input type="text" id="af-n" name="name" required autocomplete="name"><label for="af-e">Your email</label><input type="email" id="af-e" name="email" required autocomplete="email"><label for="af-m">Anything you want the rescue to know? (optional)</label><textarea id="af-m" name="message" rows="3"></textarea><label class="af-c"><input type="checkbox" id="af-ok"><span>I have read the steps above. I agree Tethered Pet may email me about '+N+' and share my name, email and message with the rescue so they can follow up.</span></label><p class="af-err" id="af-err" role="alert"></p><div class="af-n"><button type="button" class="btn" id="af-b">BACK</button><button type="submit" class="btn btn-sun" id="af-s">SEND MY REQUEST</button></div></form>'
+  ];
+  function paint(){
+   var last=step===3;
+   dlg.innerHTML='<div class="af-w"><button class="af-x" type="button" aria-label="Close">&times;</button>'+steps[step]+(last?'':'<div class="af-n">'+(step?'<button type="button" class="btn" id="af-b">BACK</button>':'')+'<button type="button" class="btn btn-sun" id="af-nx">'+(step===2?'I UNDERSTAND, CONTINUE':'NEXT')+'</button></div>')+'</div>';
+   dlg.querySelector('.af-x').onclick=function(){dlg.close()};
+   var bk=dlg.querySelector('#af-b');if(bk)bk.onclick=function(){step--;paint()};
+   var nx=dlg.querySelector('#af-nx');if(nx)nx.onclick=function(){step++;paint()};
+   var f=dlg.querySelector('#af-f');if(f)f.onsubmit=function(ev){ev.preventDefault();send(f)};
+   dlg.querySelector('.af-w').scrollTop=0;
+  }
+  function send(f){
+   var er=dlg.querySelector('#af-err'),nm=f.name.value.trim(),em=f.email.value.trim();
+   if(f._honey.value)return;
+   if(!nm||!/^[^@\s]+@[^@\s]+\\.[^@\s]+$/.test(em)){er.textContent='Please add your name and a valid email.';return}
+   if(!dlg.querySelector('#af-ok').checked){er.textContent='Please tick the box so we know you are okay with us emailing you.';return}
+   er.textContent='';var s=dlg.querySelector('#af-s');s.disabled=true;s.textContent='SENDING...';
+   fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Adopter request: '+d.name+' ('+d.id+')',_template:'table',_captcha:'false',_cc:'admin@tetheredpets.com',pet:d.name,pet_id:d.id,species:who,shelter:CT.name,listing:d.url,name:nm,email:em,message:f.message.value.trim(),consent:'yes',page:location.href})})
+   .then(function(r){return r.json()}).then(function(j){
+     if(String(j.success)!=='true')throw 0;
+     dlg.innerHTML='<div class="af-w"><button class="af-x" type="button" aria-label="Close">&times;</button><h3>Thank you, '+esc(nm)+'.</h3><p>Your request for '+N+' is in. Look for an email from <strong>ypan@tetheredpets.com</strong> soon (check spam once, just in case). We will walk you through next steps there.</p><p class="af-note">Tethered Pet is a connector, not an adoption agency. The adoption itself is handled by the rescue.</p><div class="af-n"><button type="button" class="btn btn-sun" id="af-d">DONE</button></div></div>';
+     dlg.querySelector('.af-x').onclick=dlg.querySelector('#af-d').onclick=function(){dlg.close()};
+   }).catch(function(){s.disabled=false;s.textContent='SEND MY REQUEST';er.textContent='That did not go through. Please try again in a moment.'});
+  }
+  paint();dlg.showModal();
+ }
 })();
 </script>
 </body>
