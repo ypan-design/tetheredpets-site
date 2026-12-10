@@ -571,7 +571,7 @@ body{top:0!important}
   function send(f){
    var er=dlg.querySelector('#af-err'),nm=f.name.value.trim(),em=f.email.value.trim();
    if(f._honey.value)return;
-   if(!nm||!/^[^@\s]+@[^@\s]+\\.[^@\s]+$/.test(em)){er.textContent='Please add your name and a valid email.';return}
+   if(!nm||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent='Please add your name and a valid email.';return}
    if(!dlg.querySelector('#af-ok').checked){er.textContent='Please tick the box so we know you are okay with us emailing you.';return}
    er.textContent='';var s=dlg.querySelector('#af-s');s.disabled=true;s.textContent='SENDING...';
    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Adopter request: '+d.name+' ('+d.id+')',_template:'table',_captcha:'false',_cc:'admin@tetheredpets.com',pet:d.name,pet_id:d.id,species:who,shelter:CT.name,listing:d.url,name:nm,email:em,message:f.message.value.trim(),consent:'yes',page:location.href})})
