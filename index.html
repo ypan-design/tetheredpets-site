@@ -213,6 +213,33 @@ body{top:0!important}
 @media (max-width:1000px){.tp-dock{gap:2px;margin-left:0}.tp-dock .b{background:none;border:0;padding:0 6px;min-width:0;height:34px}.tp-dock .b.ic{width:auto}.tp-dock .b svg{width:18px;height:18px}.tp-dock #tpLangCur{font-size:11px}}
 @media (max-width:420px){.sh-brand .wordmark{display:none}}
 /* ==== /Stella hero ==== */
+
+/* ==== Meet the dogs ==== */
+.pets{padding:72px 0 40px}
+.pets .lede{max-width:720px}
+.pets-src{font-size:14px;opacity:.75;margin:10px 0 28px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(27,36,64,.06)}
+.pc-ph{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#FFE9C2,#FFD0DE);display:grid;place-items:center;overflow:hidden}
+.pc-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pc-ph svg{width:96px;height:96px}
+.pc-pair{position:absolute;left:12px;top:12px;z-index:2;background:var(--pink);color:#fff;font:600 12px 'Fredoka',sans-serif;letter-spacing:.05em;padding:6px 12px;border-radius:999px}
+.pc-b{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pc h3{font:600 26px/1.1 'Fredoka',sans-serif;margin:0}
+.pc-meta{display:flex;flex-wrap:wrap;gap:6px}
+.pc-meta span{font-size:12.5px;font-weight:800;background:rgba(44,106,147,.1);color:var(--sky);padding:4px 10px;border-radius:999px}
+.pc p{margin:0;font-size:15.5px;line-height:1.55}
+.pc-tags{display:flex;flex-wrap:wrap;gap:6px}
+.pc-tags span{font-size:12.5px;font-weight:800;background:var(--sun);padding:4px 10px;border-radius:999px}
+.pc-ask{font-size:13.5px;opacity:.8;font-style:italic}
+.pc .btn{margin-top:auto;width:100%}
+.pc-ct{background:var(--cream);border:1px dashed rgba(27,36,64,.25);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.6}
+.pc-ct a{font-weight:800}
+.pc-ct small{display:block;opacity:.75;margin-top:6px;font-size:13px}
+.pc-cr{font-size:12px;opacity:.6;margin:0}
+@media(max-width:980px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.pets{padding:52px 0 24px}.pgrid{grid-template-columns:1fr}}
+/* ==== /Meet the dogs ==== */
 </style>
 </head>
 <body>
@@ -284,9 +311,19 @@ body{top:0!important}
  <div class="note">
   <div class="wrap">
    <svg width="34" height="34" shape-rendering="crispEdges" aria-hidden="true"><use href="#dog"/></svg>
-   <p>We're brand new. Tethered Pet is just getting started, and we're working with our first shelters and rescues now. The first featured dogs are on their way.</p>
+   <p>We're brand new. Tethered Pet is just getting started, and we're working with our first shelters and rescues now. Our first dogs are from Paw Parent in Lancaster. <a href="#pets">Meet them below.</a></p>
   </div>
  </div>
+
+ <section class="pets" id="pets">
+  <div class="wrap">
+   <div class="kicker">MEET THE DOGS</div>
+   <h2>Our first rescue partner: Paw Parent.</h2>
+   <p class="lede">Paw Parent Animal Sanctuary in Lancaster is a no-kill, all-breed rescue. These are some of the dogs waiting there right now. Each story below is told from the dog's side, using Paw Parent's own listings.</p>
+   <p class="pets-src">Listings checked Dec 9, 2026 on <a href="https://www.petfinder.com/member/us/ca/lancaster/paw-parent-ca1449/" target="_blank" rel="noopener">Petfinder</a>. Dogs get adopted quickly, so Paw Parent always has the latest.</p>
+   <div class="pgrid" id="pgrid"></div>
+  </div>
+ </section>
 
  <section id="how">
   <div class="wrap">
@@ -463,6 +500,32 @@ body{top:0!important}
  if(c!=='en'){document.documentElement.lang=c==='zh-CN'?'zh-Hans':c;
   window.googleTranslateElementInit=function(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,zh-CN,es',autoDisplay:false},'tp_gt')};
   var sc=document.createElement('script');sc.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';document.body.appendChild(sc)}
+})();
+</script>
+
+<script>
+(function(){
+ var DOGS=[{"id": "chili", "name": "Chili", "meta": ["Boxer", "About 6", "Male", "About 65 lbs"], "photo": "https://dbw3zep4prcju.cloudfront.net/animal/d308f68b-3681-4cb0-af87-4d90b37ad3a3/image/ea48d616-2850-4f76-bbf3-4da24344cf7b.jpg?versionId=nrON_t_R5x0dR9qQR1Vy7U.wm3EYyFTs", "story": "I'm a brindle Boxer, sweet, goofy and built like an athlete. I was rescued from a shelter in Downey. I get so excited meeting new people that I jump, so I do best with a calm, confident person who knows Boxers. I love toys and fetch, I walk well on a leash, and I'm fine with other dogs once we've met. I'd like to be the only pet, in a home without children.", "tags": ["Good with dogs", "Best as the only pet", "No kids or cats"], "url": "https://www.petfinder.com/dog/chili-d308f68b-3681-4cb0-af87-4d90b37ad3a3/ca/lancaster/paw-parent-ca1449/details/"}, {"id": "tenor-bass", "name": "Tenor & Bass", "meta": ["Husky mix", "About 4", "Brothers", "About 50 lbs"], "pair": "Bonded pair, adopted together", "photo": "https://dbw3zep4prcju.cloudfront.net/animal/debebc7b-0f4c-4741-bfa1-229a23c41c89/image/0641aa33-fba7-45ef-bfde-7aa08e585f7f.jpg?versionId=6WPAs3cAuQ90kz9p_WcWFhoQvQzJvLJk", "story": "We're brothers, two Husky mixes who do everything together, so we need to go home together. We're gentle, we give lots of kisses, and we have the big Husky energy you'd expect. Our favorite game is chasing each other. We get protective over our food, so we eat in separate spots. Both of us are neutered and vaccinated.", "tags": ["Good with dogs", "Must stay together", "Fed separately"], "url": "https://www.petfinder.com/dog/tenor-bass-debebc7b-0f4c-4741-bfa1-229a23c41c89/ca/lancaster/paw-parent-ca1449/details/"}, {"id": "crispin", "name": "Crispin", "meta": ["Husky & Shepherd mix", "About 4", "Male", "About 75 lbs"], "photo": "", "story": "My first family loved me but didn't have the time a young, energetic Husky mix needs. I love people and I'm curious about everything, but I don't know how big I am and I can get mouthy when we play. I'd make a great jogging or hiking partner for someone active and outdoorsy. I'm neutered, house-trained and microchipped.", "tags": ["Good with dogs", "House-trained", "Needs an active home"], "url": "https://www.petfinder.com/dog/crispin-98c50b21-f6ad-48cd-b332-30344e4b4986/ca/lancaster/paw-parent-ca1449/details/"}, {"id": "teddy-bear", "name": "Teddy Bear", "meta": ["Mountain Cur mix", "About 4", "Male", "About 65 lbs"], "photo": "https://dbw3zep4prcju.cloudfront.net/animal/d7f4e873-8482-4a70-b95e-a71dd9512764/image/d515d25f-8063-4651-bc38-49d8d6ffe7f3.jpg?versionId=54Tfv1hdZfMEA8rsg3DHNlxhZ_yzR96B", "story": "After our owner died, my mom, my siblings and I were left behind in a house. A kind neighbor nursed us back from near starvation, then the landlord ordered us out, and Paw Parent took all four of us in. I'm the oldest son and very attached to my mom, so Paw Parent hopes we can go home together. I'm shy at first, but once I warm up I love being petted, and I love running and playing. With a little leash training I'd be a good hiking buddy.", "tags": ["Good with dogs", "Shy at first", "Close to his mom"], "url": "https://www.petfinder.com/dog/teddy-bear-d7f4e873-8482-4a70-b95e-a71dd9512764/ca/lancaster/paw-parent-ca1449/details/"}, {"id": "rocky", "name": "Rocky", "meta": ["Black & white", "About 5", "Male", "About 50 lbs"], "photo": "", "story": "Someone found me as a puppy in a park, and later had to give me up when they moved somewhere that didn't allow pets. I was scared when I first got to Paw Parent, and I'm much braver now. I'm cautious with new people, and treats help a lot. Once I trust you, I'm gentle, loyal and playful. I get along with the dogs I've met. I tore my left ACL, had surgery and have recovered, though I sometimes favor that leg.", "tags": ["Good with kids", "Good with dogs", "Shy at first"], "ask": "Ask Paw Parent for his vet records. His listing and his story don't agree on a few health details.", "url": "https://www.petfinder.com/dog/rocky-e85c268d-b310-4077-9e21-ce7b536b7a99/ca/lancaster/paw-parent-ca1449/details/"}, {"id": "cowboy", "name": "Cowboy", "meta": ["Mixed breed", "Senior, about 14", "Male", "Medium"], "photo": "https://dbw3zep4prcju.cloudfront.net/animal/e80c4611-ab03-40d8-be2a-fae983510a3f/image/a77abeee-6aba-4156-b050-243cfbb23668.jpg?versionId=BPDqEYUSe68.kE.EbDy65rpRodZsulWB", "story": "Paw Parent got me out of the Lancaster shelter back in 2014. A couple adopted me and gave me a good life until they divorced, and then I needed a new home. I lost my left eye to glaucoma, and I've bounced right back to my cheerful self. I greet everyone at the door, I'm calm with the other dogs, and I'm gentle. I get carsick, so I can't go to adoption events. Come meet me at Paw Parent instead. I'm hoping for a home for my senior years.", "tags": ["Good with kids", "Good with dogs and cats", "Senior"], "url": "https://www.petfinder.com/dog/cowboy-e80c4611-ab03-40d8-be2a-fae983510a3f/ca/lancaster/paw-parent-ca1449/details/"}, {"id": "fritz", "name": "Fritz", "meta": ["Parson Russell Terrier mix", "About 5 months", "Male", "About 22 lbs"], "photo": "", "story": "I was a stray in the Antelope Valley until a kind woman took me in and looked for my owners. Nobody came. Her landlord banned pets, so she called Paw Parent. I'm neutered, vaccinated and microchipped, I give lots of kisses, and I'm still learning my house manners, like any five-month-old puppy.", "tags": ["Good with kids", "Good with dogs", "Puppy"], "url": "https://www.petfinder.com/dog/fritz-afb1ded3-82f5-45b5-a468-2686f3691b4d/ca/lancaster/paw-parent-ca1449/details/"}, {"id": "zappa", "name": "Zappa", "meta": ["Small, long coat", "About 8", "Male", "Under 25 lbs"], "pair": "Bonded with Moon, adopted together", "photo": "", "story": "My friend Moon and I came to Paw Parent when our elderly guardians couldn't take care of us anymore. We've been together eight years, so we need to go home together. I'm cheerful, I love people, and I'm very into kisses and treats. I'm neutered, vaccinated and microchipped.", "tags": ["Good with kids", "Must stay with Moon"], "url": "https://www.petfinder.com/dog/zappa-88a5f2be-a015-4620-a9b5-7df8f921947a/ca/lancaster/paw-parent-ca1449/details/"}, {"id": "moon", "name": "Moon", "meta": ["Jindo", "Senior, about 10", "Female", "About 45 lbs"], "pair": "Bonded with Zappa, adopted together", "photo": "https://dbw3zep4prcju.cloudfront.net/animal/ad7ae1f4-eb1d-4e74-b035-7952d0c33cb5/image/b133610f-d4d7-45e6-b004-9951d6156333.jpg?versionId=pSjFFqDr4wiLgxwd.D66ZJLUZIedbyjn", "story": "I was timid when Zappa and I first arrived, and it took me a few days to feel safe being touched. Now I love a full-body rub from someone I trust. I'm quiet and dignified, and I look out for Zappa. I don't like other dogs getting close, so Zappa should be the only other dog in my home. I'm a little underweight and picky, and I prefer wet food.", "tags": ["Good with kids", "Only dog besides Zappa", "Senior"], "url": "https://www.petfinder.com/dog/moon-ad7ae1f4-eb1d-4e74-b035-7952d0c33cb5/ca/lancaster/paw-parent-ca1449/details/"}];
+ var CT={name:'Paw Parent Animal Sanctuary',tel:'661-724-0642',mail:'pawparent@gmail.com'};
+ var g=document.getElementById('pgrid');if(!g)return;
+ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+ DOGS.forEach(function(d){
+  var c=el('article','pc'),ph=el('div','pc-ph');
+  ph.innerHTML='<svg shape-rendering="crispEdges" aria-hidden="true"><use href="#dog"/></svg>';
+  var b=el('div','pc-b');
+  if(d.photo){var im=new Image();im.alt=d.name+', an adoptable dog at Paw Parent';im.loading='lazy';im.referrerPolicy='no-referrer';im.onload=function(){ph.appendChild(im);b.appendChild(el('p','pc-cr','Photo: Paw Parent, via Petfinder'))};im.src=d.photo}
+  if(d.pair)ph.appendChild(el('span','pc-pair',d.pair));
+  b.appendChild(el('h3','',d.name));
+  var m=el('div','pc-meta');d.meta.forEach(function(x){m.appendChild(el('span','',x))});b.appendChild(m);
+  b.appendChild(el('p','',d.story));
+  var t=el('div','pc-tags');d.tags.forEach(function(x){t.appendChild(el('span','',x))});b.appendChild(t);
+  if(d.ask)b.appendChild(el('p','pc-ask',d.ask));
+  var box=el('div','pc-ct');box.hidden=true;box.id='ct-'+d.id;box.setAttribute('aria-live','polite');
+  box.innerHTML='<strong>'+CT.name+'</strong><br>Call <a href="tel:'+CT.tel.replace(/-/g,'')+'">'+CT.tel+'</a><br>Email <a href="mailto:'+CT.mail+'?subject='+encodeURIComponent('Interested in '+d.name)+'">'+CT.mail+'</a><br><a href="'+d.url+'" target="_blank" rel="noopener">See '+d.name+'\'s listing on Petfinder</a><small>Adoption happens directly with Paw Parent, through their own process.</small>';
+  var btn=el('button','btn btn-sun','I WANT TO MEET '+d.name.toUpperCase());btn.type='button';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls',box.id);
+  btn.onclick=function(){box.hidden=false;btn.hidden=true};
+  b.insertBefore(box,null);b.insertBefore(btn,null);
+  c.appendChild(ph);c.appendChild(b);g.appendChild(c)});
 })();
 </script>
 </body>
