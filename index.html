@@ -367,6 +367,8 @@ body{top:0!important}
   .sm-chip{height:30px;font-size:12.5px;padding:0 11px 0 4px}
   .sm-chip b{min-width:22px;height:22px;line-height:22px}
 }
+/* the last story page: real-photo stickers like Chili's posts, no soft edge */
+.sh-stella .sh-cuts img.real{-webkit-mask-image:none;mask-image:none}
 /* ==== /Stella map ==== */
 </style>
 </head>
@@ -427,11 +429,13 @@ body{top:0!important}
     </div>
     <span class="sm-hint" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></i>SEE WHERE MY FRIENDS ARE</span>
     <div class="sh-cuts" id="stcuts" aria-hidden="true">
-     <img src="assets/story_a.jpg" alt="" loading="lazy" width="1024" height="1024">
-     <img src="assets/story_b.jpg" alt="" loading="lazy" width="1200" height="1200">
-     <img src="assets/story_p0.jpg" alt="" loading="lazy" width="1200" height="1200">
-     <img src="assets/story_p3.jpg" alt="" loading="lazy" width="1200" height="1200">
-     <img src="assets/story_c.jpg" alt="" loading="lazy" width="1200" height="1200">
+     <img src="assets/story_s1.jpg" alt="" loading="lazy" width="1200" height="1200">
+     <img src="assets/story_s2.jpg" alt="" loading="lazy" width="1200" height="1200">
+     <img src="assets/story_s3.jpg" alt="" loading="lazy" width="1200" height="1200">
+     <img src="assets/story_s4.jpg" alt="" loading="lazy" width="1200" height="1200">
+     <img class="real" src="assets/story_real1.png" alt="" loading="lazy" width="1200" height="1200">
+     <img class="real" src="assets/story_real2.png" alt="" loading="lazy" width="1200" height="1200">
+     <img class="real" src="assets/story_real3.png" alt="" loading="lazy" width="1200" height="1200">
     </div>
    </div>
 
@@ -609,11 +613,13 @@ body{top:0!important}
 
  // her story: the button swaps her portrait for cut-out photos of her, with her words beside them
  var SL=[
-  ['My family gave me up.','They told the shelter they just didn’t want me any more. I was three years old.'],
-  ['I’m shy at first.','New people frighten me a little. I still want to be loved.'],
-  ['Give me a week.','Be patient with me, and I won’t leave your side.'],
-  ['The beach is my favourite place.','I’m good with other dogs and house trained, and I can learn fetch, swim and trail sit.'],
-  ['What I need','Someone gentle, patient, and in no hurry. <a href="#how">How adopting works</a>']];
+  ['My family gave me up.','I was three years old when my family told the shelter they just didn’t want me any more. One day I had a home and people I loved. The next day I didn’t, and nobody could tell me why.'],
+  ['Alone behind the gate.','The shelter was loud and full of strangers. I’m shy, so I curled up at the back of my kennel and waited for my family to come back for me. They never came.'],
+  ['Then a rescue picked me up.','A small rescue in Los Angeles saw me and decided I was worth it. They carried me out of the shelter, got me spayed, microchipped and vaccinated, and gave me time to feel safe again.'],
+  ['The beach is my favourite place.','Slowly I came back to myself. I’m gentle, good with other dogs and house trained, and I can learn fetch, swim and trail sit. Put me on the sand and watch me run.'],
+  ['This is the real me.','I found my family, and today I’m one of the two rescue dogs behind Tethered Pet. Everything you just read really happened to me.'],
+  ['I’m still shy at first.','New people frighten me a little. I need someone patient, who understands that I get scared and still want to be loved.'],
+  ['Give me a week.','Give me a week and I won’t leave your side. Every pet on Tethered Pet has a story like mine. <a href="#pets">Meet them</a>']];
  var imgs=[].slice.call(document.querySelectorAll('#stcuts img')),panel=document.getElementById('stpanel'),btn=document.getElementById('stbtn'),lbl=btn.querySelector('span');
  var H=document.getElementById('sth'),P=document.getElementById('stp'),C=document.getElementById('stcount'),dots=document.getElementById('stdots'),k=0;
  SL.forEach(function(_,i){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Part '+(i+1));d.onclick=function(){go(i)};dots.appendChild(d)});
