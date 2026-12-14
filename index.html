@@ -290,7 +290,6 @@ body{top:0!important}
 /* ==== /Meet the dogs ==== */
 .pgrid:not(.all) .pc-x{display:none}.pc-all{display:block;margin:28px auto 0}
 /* ==== Stella map: click Stella to see where the pets are (learned from Grace's Trail) ==== */
-.sh-stella{transition:width .6s cubic-bezier(.2,.8,.2,1),height .6s cubic-bezier(.2,.8,.2,1),left .6s cubic-bezier(.2,.8,.2,1)}
 .sh-card:not(.mapmode) .sh-stella:not(.story){cursor:pointer}
 .sm-hint{position:absolute;left:50%;top:16%;transform:translate(-50%,6px);z-index:3;display:inline-flex;align-items:center;gap:8px;padding:9px 15px 9px 11px;border-radius:999px;background:#fff;color:var(--ink);font:600 12.5px/1 'Fredoka',sans-serif;letter-spacing:.06em;white-space:nowrap;box-shadow:0 12px 26px -10px rgba(7,9,26,.5);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 .sm-hint i{width:20px;height:20px;border-radius:50%;background:var(--sun);display:grid;place-items:center}
@@ -300,7 +299,7 @@ body{top:0!important}
 .sh-stella.story .sm-hint,.mapmode .sm-hint{display:none}
 .sh-stella:focus-visible{outline:none}
 /* map mode: Stella sinks to the bottom like Grace's cat; the hero text steps aside for the map panel */
-.sm,.sm-panel,.sm-zoom{display:none}
+.sm,.sm-panel,.sm-zoom,.sm .sm-mseg{display:none}
 .mapmode .sh-left,.mapmode .sh-tell{display:none}
 .mapmode .sm{display:block;position:absolute;inset:0;z-index:0;touch-action:none;cursor:grab}
 .mapmode .sm.drag{cursor:grabbing}
@@ -357,11 +356,12 @@ body{top:0!important}
 .sm-zoom button:hover{background:rgba(255,255,255,.18)}
 .sm-hint2{position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:2;font-family:'Silkscreen',monospace;font-size:10.5px;letter-spacing:.08em;color:rgba(255,255,255,.6);pointer-events:none;white-space:nowrap}
 @media (max-width:1000px){
-  .mapmode .sm-panel{position:relative;left:auto;top:auto;bottom:auto;width:auto;margin-top:6px;order:0}
+  .mapmode .sm{position:relative;inset:auto;order:1;height:max(560px,calc(100svh - 84px));margin:-8px -20px 0;flex:none}
+  .mapmode .sh-stella{order:2;margin-top:calc(-1 * min(100vw - 40px, 560px))}
+  .mapmode .sm-panel{order:3;position:relative;left:auto;top:auto;bottom:auto;width:auto;margin-top:16px}
   .mapmode .sm-body{max-height:none;overflow:visible}
-  .mapmode .sm{position:relative;inset:auto;height:min(64svh,520px);margin:14px -20px 0;flex:none}
-  .mapmode .sh-stella{width:min(72%,380px)!important;margin-top:0}
-  .mapmode .sm-tag{top:12px;right:16px}
+  .mapmode .sm-tag{display:none}
+  .mapmode .sm .sm-mseg{display:flex;position:absolute;left:12px;right:12px;top:14px;z-index:3;background:rgba(7,9,26,.28);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16)}
   .sm-hint2{display:none}
   .mapmode .sm-zoom{display:none}
   .sm-chip{height:30px;font-size:12.5px;padding:0 11px 0 4px}
@@ -415,6 +415,7 @@ body{top:0!important}
     <div class="sm-ov" id="smov"><svg aria-hidden="true"><g id="smlk"></g></svg></div>
     <div class="sm-tag" id="smtag"></div>
     <div class="sm-hint2">SCROLL OR PINCH TO ZOOM &middot; DRAG TO MOVE</div>
+    <div class="sm-seg sm-mseg" role="group" aria-label="Map region"><button type="button" data-v="la">LOS ANGELES</button><button type="button" data-v="ca">CALIFORNIA</button><button type="button" data-v="us">UNITED STATES</button></div>
    </div>
    <div class="sm-zoom" id="smzoom" hidden><button type="button" id="smin" aria-label="Zoom in">+</button><button type="button" id="smout" aria-label="Zoom out">&minus;</button></div>
 
@@ -581,11 +582,8 @@ body{top:0!important}
  var tgt={x:0,y:0},cur={x:0,y:0},last=0,t0=performance.now(),open=false;
  function px(v){return v*S+'px'}
  function place(){
-  if(mq.matches&&card.classList.contains('mapmode')&&window.tpMapStellaSize){var c=card.getBoundingClientRect(),pr=document.getElementById('smpanel').getBoundingClientRect().right-c.left,size=tpMapStellaSize(c.width,c.height,pr);
-   box.style.width=size+'px';box.style.height=size+'px';box.style.left=(pr+(c.width-pr-size)/2)+'px';}
-  else if(mq.matches){var c=card.getBoundingClientRect(),a=left.getBoundingClientRect().right-c.left+28,b=c.right-tell.getBoundingClientRect().left+28;
-   var gap=c.width-a-b,size=Math.max(260,Math.min(c.height*.97,gap/DOG));
-   box.style.width=size+'px';box.style.height=size+'px';box.style.left=(a+(gap-size)/2)+'px';}
+  if(mq.matches){var c=card.getBoundingClientRect(),size=Math.max(260,Math.min(c.height*.745,c.width*.5));
+   box.style.width=size+'px';box.style.height=size+'px';box.style.left=((c.width-size)/2)+'px';}
   else{box.style.width='';box.style.height='';box.style.left='';}
   S=box.clientWidth/N;
   eyes.forEach(function(e){var g=e.g,s=e.el.style,i=e.img.style;s.left=px(g.cx-g.rx);s.top=px(g.cy-g.ry);s.width=px(2*g.rx);s.height=px(2*g.ry);
@@ -803,12 +801,11 @@ body{top:0!important}
    if(l==='ca'&&a.up==='ca'||l==='la'&&(a.up==='lax'||a.up==='ca'&&k!=='lax'))if(pets(k).length)o.push(k)});return o}
  // stage = open area right of the panel and above Stella (on phones, the whole map box)
  function measure(){var c=card.getBoundingClientRect(),m=sm.getBoundingClientRect();
-  if(innerWidth>1000){var pr=panel.getBoundingClientRect().right-c.left,sz=stellaSize(c.width,c.height,pr);
-   stage={l:pr+36,r:c.width-Math.max(250,c.width*.17),t:150,b:c.height-sz*.8,cr:c.width-Math.max(24,c.width*.034)};}
-  else stage={l:20,r:m.width-150,t:44,b:m.height-24,cr:m.width-14};
+  var sw=box.getBoundingClientRect().width;
+  if(innerWidth>1000){var pr=panel.getBoundingClientRect().right-c.left;
+   stage={l:pr+36,r:c.width-Math.max(250,c.width*.17),t:118,b:c.height-sw*.79,cr:c.width-Math.max(24,c.width*.034)};}
+  else stage={l:18,r:m.width-140,t:76,b:m.height-sw*.8,cr:m.width-12};
   if(stage.b-stage.t<160)stage.b=stage.t+160;}
- function stellaSize(w,h,pr){return Math.max(240,Math.min(h*.5,(w-pr)*.62))}
- window.tpMapStellaSize=stellaSize;
  function fit(v){var w=v[1][0]-v[0][0],h=v[1][1]-v[0][1],aw=stage.r-stage.l,ah=stage.b-stage.t,s=Math.min(aw/w,ah/h)*.9;
   return {s:s,x:(stage.l+stage.r)/2-s*(v[0][0]+w/2),y:(stage.t+stage.b)/2-s*(v[0][1]+h/2)}}
  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
@@ -837,7 +834,7 @@ body{top:0!important}
    p.setAttribute('d',Math.abs(ys[i]-it.y)<2?'M'+(it.x+12)+','+it.y+'H'+cx:'M'+it.x+','+(it.y+(ys[i]>it.y?12:-12))+'V'+ys[i]+'H'+cx);lk.appendChild(p);});
   var n=level==='us'?P.length:listA(level).reduce(function(s,k){return s+pets(k).length},0);
   tag.innerHTML=VNAME[level].toUpperCase()+'<span>'+n+' PETS WAITING &middot; MORE EVERY DAY</span>';}
- function seg(){panel.querySelectorAll('.sm-seg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===level)})}
+ function seg(){card.querySelectorAll('.sm-seg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===level)})}
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  function head(eb,h,p){return '<div class="eyebrow"><span class="tick"><svg width="12" height="12" style="color:#1B2440"><use href="#chk"/></svg></span>'+eb+'</div><h2>'+h+'</h2><p>'+p+'</p>'}
  function listA(l){return areasFor(l).filter(function(k){return l!=='la'||AREA[k].up==='lax'})}
@@ -859,16 +856,17 @@ body{top:0!important}
   body.innerHTML=h+'</div>';
   body.querySelector('.sm-back').onclick=list;
   body.querySelectorAll('.sm-pets a').forEach(function(x){x.onclick=function(e){e.preventDefault();showPet(x.getAttribute('data-id'))}});
-  labels();body.scrollTop=0;}
+  labels();body.scrollTop=0;if(innerWidth<=1000)panel.scrollIntoView({behavior:'smooth',block:'start'});}
  function showPet(id){var g=document.getElementById('pgrid'),c=document.getElementById(id);if(g)g.classList.add('all');var b=document.querySelector('.pc-all');if(b)b.hidden=true;
   if(c){c.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+id)}}
  // open / close
  var open=false;
+ sm.querySelectorAll('.sm-mseg button').forEach(function(b){b.onclick=function(){sel=null;go(V[b.getAttribute('data-v')]);if(!sel)list()}});
  function show(){if(open)return;open=true;if(box.classList.contains('story')){var sb=document.getElementById('stbtn');if(sb)sb.click()}
   card.classList.add('mapmode');sm.hidden=false;panel.hidden=false;zoomEl.hidden=false;if(window.tpStellaPlace)tpStellaPlace();
   measure();level='la';sel=null;go(V.la,true);list();
   if(location.hash!=='#map')history.replaceState(null,'','#map');
-  var f=body.querySelector('.sm-seg button.on');if(f)f.focus({preventScroll:true});if(innerWidth<=1000)panel.scrollIntoView({behavior:'smooth',block:'start'});}
+  var f=body.querySelector('.sm-seg button.on');if(f)f.focus({preventScroll:true});if(innerWidth<=1000)sm.scrollIntoView({behavior:'smooth',block:'start'});}
  function hide(){if(!open)return;open=false;card.classList.remove('mapmode');if(window.tpStellaPlace)tpStellaPlace();
   if(location.hash==='#map')history.replaceState(null,'',location.pathname+location.search);box.focus({preventScroll:true});}
  box.setAttribute('role','button');box.tabIndex=0;
@@ -883,7 +881,7 @@ body{top:0!important}
  sm.addEventListener('wheel',function(e){if(!open)return;e.preventDefault();var p=loc(e);zoomAt(Math.exp(-e.deltaY*.0018),p[0],p[1])},{passive:false});
  sm.addEventListener('dblclick',function(e){var p=loc(e);zoomAt(1.8,p[0],p[1])});
  var ptrs={},dragged=false;
- sm.addEventListener('pointerdown',function(e){if(e.target.closest('.sm-dot,.sm-chip'))return;ptrs[e.pointerId]=loc(e);dragged=false;sm.classList.add('drag');try{sm.setPointerCapture(e.pointerId)}catch(_){}});
+ sm.addEventListener('pointerdown',function(e){if(e.target.closest('.sm-dot,.sm-chip,.sm-mseg'))return;ptrs[e.pointerId]=loc(e);dragged=false;sm.classList.add('drag');try{sm.setPointerCapture(e.pointerId)}catch(_){}});
  sm.addEventListener('pointermove',function(e){var o=ptrs[e.pointerId];if(!o)return;var p=loc(e),ids=Object.keys(ptrs);
   if(ids.length===2){var q=ptrs[ids[0]==e.pointerId?ids[1]:ids[0]],d0=Math.hypot(o[0]-q[0],o[1]-q[1]),d1=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d0>0)zoomAt(d1/d0,(p[0]+q[0])/2,(p[1]+q[1])/2)}
   else{cancelAnimationFrame(anim);T.x+=p[0]-o[0];T.y+=p[1]-o[1];draw()}ptrs[e.pointerId]=p;dragged=true});
