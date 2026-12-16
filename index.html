@@ -547,6 +547,12 @@ body[data-view="contact"] section{scroll-margin-top:74px}
  .sh .mapmode .sm-panel{max-height:66svh}
 }
 @media (max-width:350px){.hn .sh-brand{gap:9px}.hn .sh-brand svg{width:46px;height:46px}.hn .wordmark{font-size:19px}}
+/* the landing is one fixed picture that fills the screen: nothing to scroll, no bounce */
+html:has(body[data-view="home"]),body[data-view="home"]{height:100%;overflow:hidden;overscroll-behavior:none;background:#3F87B2}
+body[data-view="home"] main>.sh{position:fixed;inset:0;margin:0;padding:0;overflow:hidden}
+body[data-view="home"] .sh .sh-card,body[data-view="home"] .sh .sh-card.mapmode{height:100%;min-height:0;touch-action:none;-webkit-user-select:none;user-select:none}
+body[data-view="home"] .sh .st-panel{max-height:calc(100svh - 100px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+body[data-view="home"] .sm-body,body[data-view="home"] .sm-res{touch-action:pan-y}
 /* ==== /Landing = Stella in front of the map ==== */
 </style>
 </head>
@@ -1131,6 +1137,8 @@ body[data-view="contact"] section{scroll-margin-top:74px}
   if(card.classList.contains('storymode'))tpGo('');else if(card.classList.contains('quiet'))tpGo('map')});
  addEventListener('popstate',route);addEventListener('hashchange',route);
  if('scrollRestoration' in history)history.scrollRestoration='manual';
+ // iPhone and iPad: a finger on the landing page never drags the page itself, only the map, the menu or a panel's own list
+ document.addEventListener('touchmove',function(e){if(document.body.getAttribute('data-view')==='home'&&!e.target.closest('.sm-body,.sm-res,.st-panel,.hn-m'))e.preventDefault()},{passive:false});
  route();
 })();
 </script>
