@@ -210,7 +210,7 @@ body{top:0!important}
 .goog-text-highlight{background:none!important;box-shadow:none!important}
 #tp_gt{display:none}
 @media (max-width:1000px){.tp-dock{gap:2px;margin-left:0}.tp-dock .b{background:none;border:0;padding:0 6px;min-width:0;height:34px}.tp-dock .b.ic{width:auto}.tp-dock .b svg{width:18px;height:18px}.tp-dock #tpLangCur{font-size:11px}}
-@media (max-width:420px){.sh-brand .wordmark{display:none}}
+
 /* ==== /Stella hero ==== */
 
 /* ==== Meet the dogs ==== */
@@ -354,7 +354,7 @@ body{top:0!important}
 .sm-zoom button{all:unset;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;color:#fff;font:500 22px/1 'Fredoka',sans-serif}
 .sm-zoom button:hover{background:rgba(255,255,255,.18)}
 .sm-hint2{position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:2;font-family:'Silkscreen',monospace;font-size:10.5px;letter-spacing:.08em;color:rgba(255,255,255,.6);pointer-events:none;white-space:nowrap}
-@media (max-width:1000px){
+@media (max-width:1000px),(orientation:portrait){
   .mapmode .sm{position:relative;inset:auto;order:1;height:max(560px,calc(100svh - 84px));margin:-8px -20px 0;flex:none}
   .mapmode .sh-stella{order:2;margin-top:calc(-1 * min(100vw - 40px, 560px))}
   .mapmode .sm-panel{order:3;position:relative;left:auto;top:auto;bottom:auto;width:auto;margin-top:16px}
@@ -424,7 +424,7 @@ body[data-view="why"]{background:#F3EADC}body[data-view="rescues"]{background:va
 #how .zipbar{border:1px solid var(--line);box-shadow:none}
 #how .sh-zip .zip-res,#how .sh-zip .zip-err{background:#fff;color:var(--ink);border:1px solid var(--line)}
 #how .sh-zip .zip-res a{color:var(--coral)}
-@media (max-width:1000px){
+@media (max-width:1000px),(orientation:portrait){
  .sm-hint2{display:none}
  .sh .sh-card.mapmode{display:flex;flex-direction:column;height:auto;min-height:100svh;padding:0 0 24px}
  .mapmode .sm{position:relative;inset:auto;height:100svh;margin:0}
@@ -437,7 +437,7 @@ body[data-view="why"]{background:#F3EADC}body[data-view="rescues"]{background:va
  .sm-mseg button{font-size:11px;letter-spacing:.03em;padding-inline:3px}
 }
 @media (max-width:1180px){.sh-tip{top:82px;flex-direction:column;gap:4px}}
-@media (max-width:1000px) and (orientation:portrait){
+@media (orientation:portrait){
  .sh .sh-tell{left:20px;right:20px;top:88px;transform:none;width:auto;max-width:560px;margin:0 auto}
  .st-panel p{min-height:0}
 }
@@ -479,7 +479,7 @@ body[data-view="about"]{background:#F3EADC}
 .sh .mapmode .sm-panel[hidden]{display:none}
 .sm-panel .sm-x{position:absolute;right:14px;top:14px;z-index:2}
 .sm-panel .eyebrow{padding-right:48px}
-@media (max-width:1000px){
+@media (max-width:1000px),(orientation:portrait){
  .sh .mapmode .sm .sm-mseg{left:16px;right:16px;top:78px;bottom:auto;width:auto;max-width:520px;margin:0 auto}
  .sh .mapmode .sh-tip{top:88px}
  .sh .mapmode .sm-zoom{display:none}
@@ -506,6 +506,47 @@ body[data-view="about"]{background:#F3EADC}
  .pone .pc.me .pc-b{min-width:0;padding:34px 34px 30px;gap:16px}
  .pone .pc.me h3{font-size:40px}
 }
+/* logo, 50% bigger everywhere */
+.hn .sh-brand,.brand{gap:13px}
+.hn .sh-brand svg,.brand svg{flex:none}
+.hn .wordmark,.brand .wordmark{font-size:22.5px}
+body[data-view]:not([data-view="home"]) main{padding-top:75px}
+.hn-m{top:84px}body[data-view]:not([data-view="home"]) .hn-m{top:80px}
+/* the contact page holds contact, shelters and about */
+body[data-view="contact"] #rescues,body[data-view="contact"] #why,body[data-view="contact"] #how{display:block}
+body[data-view="contact"] section{scroll-margin-top:74px}
+.ask .alt2{margin:16px 0 0;font-size:14.5px;font-weight:700;line-height:1.5;color:rgba(255,255,255,.75)}
+.ask ol strong{color:#fff}
+/* search, above the region switch */
+.sm-find{position:absolute;z-index:5;left:clamp(24px,3.4vw,56px);bottom:calc(clamp(24px,4vh,44px) + 54px);width:370px;transition:opacity .35s}
+.quiet .sm-find,.storymode .sm-find{opacity:0;visibility:hidden}
+.sm-find form{display:flex;align-items:center;height:48px;padding:0 6px 0 16px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 14px 30px -16px rgba(7,9,26,.6)}
+.sm-find form:focus-within{outline:3px solid var(--sun)}
+.sm-find form svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--sky);stroke-width:2.2;stroke-linecap:round}
+.sm-find input{all:unset;flex:1;min-width:0;height:100%;padding:0 10px;font:700 16px/1 'Nunito',sans-serif;color:var(--ink);cursor:text}
+.sm-find input::placeholder{color:rgba(27,36,64,.62)}
+.sm-find form button{all:unset;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;font:500 24px/1 'Fredoka',sans-serif}
+.sm-find form button[hidden]{display:none}
+.sm-res{position:absolute;left:0;right:0;bottom:56px;max-height:min(380px,50svh);overflow:auto;overscroll-behavior:contain;padding:8px;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 24px 60px -18px rgba(7,9,26,.55)}
+.sm-res[hidden]{display:none}
+.sm-res p{margin:8px 12px;font-size:14.5px;font-weight:700;line-height:1.45}
+.sm-res button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:16px;cursor:pointer;min-height:56px}
+.sm-res button:hover,.sm-res button:focus-visible{background:rgba(44,106,147,.12)}
+.sm-res img,.sm-res i{width:40px;height:40px;border-radius:12px;object-fit:cover;flex:none;background:rgba(44,106,147,.12)}
+.sm-res i{display:grid;place-items:center}.sm-res i::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--sun);border:3px solid var(--navy)}
+.sm-res span{font:600 16px/1.2 'Fredoka',sans-serif}
+.sm-res small{display:block;margin-top:3px;font:700 13px/1.2 'Nunito',sans-serif;color:rgba(27,36,64,.7)}
+.sm-ov svg .cn{font:600 12.5px 'Fredoka',sans-serif;fill:#fff;stroke:rgba(44,106,147,.75);stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+.sh .mapmode .sm-panel{max-height:calc(100svh - 260px)}
+.sh .mapmode .sm-body{overflow:auto;overscroll-behavior:contain}
+@media (max-width:1000px),(orientation:portrait){
+ .sm-find{left:16px;right:16px;top:90px;bottom:auto;width:auto;max-width:520px;margin:0 auto}
+ .sm-res{bottom:auto;top:56px}
+ .sh .mapmode .sm .sm-mseg{top:148px}
+ .sh .mapmode .sh-tip{top:98px}
+ .sh .mapmode .sm-panel{max-height:66svh}
+}
+@media (max-width:350px){.hn .sh-brand{gap:9px}.hn .sh-brand svg{width:46px;height:46px}.hn .wordmark{font-size:19px}}
 /* ==== /Landing = Stella in front of the map ==== */
 </style>
 </head>
@@ -518,12 +559,12 @@ body[data-view="about"]{background:#F3EADC}
 </svg>
 
 <header class="hn" id="hn">
- <a class="sh-brand" href="#top" aria-label="Tethered Pets, back to Stella"><svg width="38" height="38" shape-rendering="crispEdges" aria-hidden="true"><use href="#dog"/></svg><span class="wordmark notranslate">TETHERED<span>PETS</span></span></a>
- <nav class="hn-d" aria-label="Pages"><a href="#map">Map</a><a href="#pets">Pets</a><a href="#about">About</a><a href="#rescues">For shelters</a><a href="#contact">Contact</a></nav>
+ <a class="sh-brand" href="#top" aria-label="Tethered Pets, back to Stella"><svg width="57" height="57" shape-rendering="crispEdges" aria-hidden="true"><use href="#dog"/></svg><span class="wordmark notranslate">TETHERED<span>PETS</span></span></a>
+ <nav class="hn-d" aria-label="Pages"><a href="#map">Map</a><a href="#pets">Pets</a><a href="#contact">Contact</a></nav>
  <div class="hn-x notranslate"><a class="hn-ig" href="https://www.instagram.com/tetheredpets/" target="_blank" rel="noopener" aria-label="Tethered Pets on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg></a><div class="hn-l" translate="no" role="group" aria-label="Language"><button type="button" data-l="en" lang="en" aria-label="English">EN</button><button type="button" data-l="zh-CN" lang="zh">中文</button><button type="button" data-l="es" lang="es" aria-label="Español">ES</button></div></div>
  <button type="button" class="hn-b" id="hnb" aria-label="Menu" aria-expanded="false" aria-controls="hnm"><i></i><i></i><i></i></button>
  <nav class="hn-m" id="hnm" aria-label="Main" hidden>
-  <ul><li><a href="#map">Map</a></li><li><a href="#pets">Meet the pets</a></li><li><a href="#about">About</a></li><li><a href="#rescues">For shelters &amp; rescues</a></li><li><a href="#contact">Contact</a></li></ul>
+  <ul><li><a href="#map">Map</a></li><li><a href="#pets">Meet the pets</a></li><li><a href="#contact">Contact</a></li></ul>
   <ul class="hn-s notranslate"><li><a href="https://www.instagram.com/tetheredpets/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=1398799613326218" target="_blank" rel="noopener">Facebook</a></li></ul>
   <div class="hn-l notranslate" id="hnl" translate="no" role="group" aria-label="Language"><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="zh-CN" lang="zh">中文</button><button type="button" data-l="es" lang="es">Español</button></div>
  </nav>
@@ -536,6 +577,10 @@ body[data-view="about"]{background:#F3EADC}
    <h1 class="sr">Tethered Pets: meet adoptable rescue dogs and cats and follow their stories home</h1>
    <p class="sh-tip" id="shtip"><span>TAP STELLA FOR HER STORY</span><span>TAP THE MAP TO FIND PETS NEAR YOU</span></p>
 
+   <div class="sm-find" id="smfind">
+    <div class="sm-res" id="smres" role="listbox" aria-label="Search results" hidden></div>
+    <form id="smform" role="search" autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><label class="sr" for="smq">Search a city, ZIP code or pet</label><input id="smq" type="text" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Search a city, ZIP or pet"><button type="button" id="smqx" aria-label="Clear search" hidden>&times;</button></form>
+   </div>
    <div class="sm-panel" id="smpanel" hidden aria-label="Pets in this area">
     <button type="button" class="st-x sm-x" id="smclose" aria-label="Close">&times;</button>
     <div class="sm-body" id="smbody"></div>
@@ -600,66 +645,8 @@ body[data-view="about"]{background:#F3EADC}
   </div>
  </section>
 
- <section id="how">
-  <div class="wrap">
-   <div class="kicker">HOW IT WORKS</div>
-   <h2>We tell the story.<br>The rescue does the adoption.</h2>
-   <p class="lede">Tethered Pet is a connector, not an adoption agency. We never take custody of an animal, never screen adopters and never collect adoption fees. Every adoption is completed directly with the shelter or rescue.</p>
-   <div class="steps">
-    <div class="step"><div class="n">1</div><h3>A rescue shares a dog</h3><p>A shelter or rescue tells us which dog could use more eyes. We write the feature from their public listing, with their photos.</p></div>
-    <div class="step"><div class="n">2</div><h3>One dog at a time</h3><p>We feature a single adoptable dog and follow their story over several days, so people get to know who they really are.</p></div>
-    <div class="step"><div class="n">3</div><h3>Adopt through the rescue</h3><p>If you're interested, you go straight to the rescue that cares for the dog. Their process, their decision, their adoption.</p></div>
-   </div>
-     <div class="sh-zip" id="shzip">
-      <b>Are we in your area yet?</b>
-      <form class="zipbar" id="zipform" autocomplete="off" novalidate>
-       <label class="sr" for="zip">ZIP code</label>
-       <input id="zip" name="zip" type="text" inputmode="numeric" maxlength="5" placeholder="Your ZIP code">
-       <button class="btn btn-dark btn-sm" type="submit">CHECK</button>
-      </form>
-      <div class="zip-err" id="ziperr" role="alert" hidden>Enter a 5-digit ZIP code</div>
-      <div class="zip-res" id="zipres" aria-live="polite" hidden></div>
-     </div>
-  </div>
- </section>
 
- <section class="why" id="why">
-  <div class="wrap why-grid">
-   <div class="why-art"><svg width="110" height="110" shape-rendering="crispEdges" aria-hidden="true"><use href="#dog"/></svg></div>
-   <div>
-    <div class="kicker">WHY WE STARTED</div>
-    <h2>Two rescue dogs, one idea.</h2>
-    <p class="lede">Tethered Pet was started by someone who has adopted dogs and is now the proud owner of two rescue dogs. Shelters and rescues are full of dogs whose personalities never come through in a single photo. We want to give each of them a little more time in the spotlight, and send the people who fall for them straight to the rescue.</p>
-   </div>
-  </div>
- </section>
 
- <section class="rescue" id="rescues">
-  <div class="wrap rescue-grid">
-   <div>
-    <div class="kicker" style="color:var(--mint)">FOR SHELTERS &amp; RESCUES</div>
-    <h2>Let us help tell your dogs' stories.</h2>
-    <p class="lede">We're looking for our first partner shelters and rescues, starting in the San Gabriel Valley and greater Los Angeles and growing from there.</p>
-    <ul class="perks">
-     <li><svg width="18" height="18" style="color:#7CF3C8"><use href="#chk"/></svg>Free for your organization. No cost, and you can stop any time.</li>
-     <li><svg width="18" height="18" style="color:#7CF3C8"><use href="#chk"/></svg>Your photos stay yours. We only use what you give us permission to use.</li>
-     <li><svg width="18" height="18" style="color:#7CF3C8"><use href="#chk"/></svg>We write each feature from your public listing, so you don't have to write anything new.</li>
-     <li><svg width="18" height="18" style="color:#7CF3C8"><use href="#chk"/></svg>Interested adopters go straight to you, through your own adoption process.</li>
-     <li><svg width="18" height="18" style="color:#7CF3C8"><use href="#chk"/></svg>We never take custody, screen adopters or collect adoption fees.</li>
-    </ul>
-   </div>
-   <div class="ask">
-    <div class="kicker">GETTING STARTED</div>
-    <h3>What we'd ask of you</h3>
-    <ol>
-     <li>Which dog or dogs you'd like featured, with a link to their listing.</li>
-     <li>Permission to use your photos and description.</li>
-     <li>A quick note when a dog is adopted, so we can update the feature the same day.</li>
-    </ol>
-    <a class="btn btn-sun" href="mailto:ypan@tetheredpets.com?subject=Featuring%20our%20dogs%20on%20Tethered%20Pet">EMAIL US</a>
-   </div>
-  </div>
- </section>
 
  <section id="contact">
   <div class="wrap">
@@ -677,15 +664,61 @@ body[data-view="about"]{background:#F3EADC}
    </form>
   </div>
  </section>
+ <section class="rescue" id="rescues">
+  <div class="wrap rescue-grid">
+   <div>
+    <div class="kicker" style="color:var(--mint)">FOR SHELTERS &amp; RESCUES</div>
+    <h2>We'll do the social media for your pets.</h2>
+    <p class="lede">We're willing to make the posts and edit the videos that introduce your dogs and cats to people who would never see a listing. What we can't do is know them the way you do, so we need that part from you.</p>
+    <ul class="perks">
+     <li><svg width="18" height="18" style="color:#7CF3C8"><use href="#chk"/></svg>Free for your organization, and you can stop any time.</li>
+     <li><svg width="18" height="18" style="color:#7CF3C8"><use href="#chk"/></svg>Your photos and videos stay yours. We only use what you say we can.</li>
+     <li><svg width="18" height="18" style="color:#7CF3C8"><use href="#chk"/></svg>Every adoption still goes through you and your own process.</li>
+    </ul>
+   </div>
+   <div class="ask">
+    <div class="kicker">WHAT WE NEED FROM YOU</div>
+    <h3>Three things for each pet</h3>
+    <ol>
+     <li><strong>Videos.</strong> Short phone clips are fine. Say the pet's name in them if you can, and we'll do the editing.</li>
+     <li><strong>Photos.</strong> A few clear, recent ones.</li>
+     <li><strong>Something only you would know.</strong> A habit, a funny preference, how they came to you, who they're drawn to.</li>
+    </ol>
+    <p class="alt2">And a quick note when they're adopted, so we can update their page.</p>
+    <a class="btn btn-sun" href="mailto:ypan@tetheredpets.com?subject=Social%20media%20for%20our%20pets">SEND US A PET</a>
+   </div>
+  </div>
+ </section>
+ <section class="why" id="why">
+  <div class="wrap why-grid">
+   <div class="why-art"><svg width="110" height="110" shape-rendering="crispEdges" aria-hidden="true"><use href="#dog"/></svg></div>
+   <div>
+    <div class="kicker">WHY WE STARTED</div>
+    <h2>Two rescue dogs, one idea.</h2>
+    <p class="lede">Tethered Pet was started by someone who has adopted dogs and is now the proud owner of two rescue dogs. Shelters and rescues are full of dogs whose personalities never come through in a single photo. We want to give each of them a little more time in the spotlight, and send the people who fall for them straight to the rescue.</p>
+   </div>
+  </div>
+ </section>
+ <section id="how">
+  <div class="wrap">
+   <div class="kicker">HOW IT WORKS</div>
+   <h2>We tell the story.<br>The rescue does the adoption.</h2>
+   <p class="lede">Tethered Pet is a connector, not an adoption agency. We never take custody of an animal, never screen adopters and never collect adoption fees. Every adoption is completed directly with the shelter or rescue.</p>
+   <div class="steps">
+    <div class="step"><div class="n">1</div><h3>A shelter has a pet to place</h3><p>We find dogs and cats who could use more eyes, from shelters' public listings or straight from the shelter.</p></div>
+    <div class="step"><div class="n">2</div><h3>We tell their story</h3><p>Each pet gets a page here and a place on our social media, so people can see who they really are.</p></div>
+    <div class="step"><div class="n">3</div><h3>Adopt through the rescue</h3><p>If you fall for one, we walk you through the steps and connect you with the rescue. Their process, their decision, their adoption.</p></div>
+   </div>
+  </div>
+ </section>
 </main>
 
 <footer>
  <div class="wrap">
   <div class="foot">
-   <a class="brand" href="#top" aria-label="Tethered Pet home"><svg width="40" height="40" shape-rendering="crispEdges" aria-hidden="true"><use href="#dog"/></svg><span class="wordmark">TETHERED<span>PETS</span></span></a>
+   <a class="brand" href="#top" aria-label="Tethered Pet home"><svg width="60" height="60" shape-rendering="crispEdges" aria-hidden="true"><use href="#dog"/></svg><span class="wordmark">TETHERED<span>PETS</span></span></a>
    <nav aria-label="Footer">
-    <a href="#about">About</a>
-    <a href="#rescues">For rescues</a>
+    <a href="#pets">Pets</a>
     <a href="#contact">Contact</a>
     <a href="mailto:ypan@tetheredpets.com">Email us</a>
     <a href="tel:+18184451984">818-445-1984</a>
@@ -696,36 +729,18 @@ body[data-view="about"]{background:#F3EADC}
 </footer>
 
 <script>
-(function(){
- var f=document.getElementById('zipform'),err=document.getElementById('ziperr'),res=document.getElementById('zipres');
- var mail='<a href="mailto:ypan@tetheredpets.com">email us</a>';
- f.addEventListener('submit',function(e){
-  e.preventDefault();
-  var v=(document.getElementById('zip').value||'').trim();
-  if(!/^\d{5}$/.test(v)){err.hidden=false;res.hidden=true;return;}
-  err.hidden=true;
-  var p=parseInt(v.slice(0,3),10);
-  var socal=(p>=900&&p<=928)||p===930;
-  res.innerHTML=socal
-   ? 'Good news: '+v+' is in Southern California, where we\'re starting. We\'re lining up our first partner rescues now, beginning with the San Gabriel Valley and Los Angeles County. Know a rescue near you? Have them '+mail+'.'
-   : 'Not yet. We\'re starting in Southern California and growing outward from there, so '+v+' isn\'t covered yet. If you know a rescue that would like to be featured, they can '+mail+'.';
-  res.hidden=false;
- });
-})();
-</script>
-<script>
 // Stella: placed clear of the text and the story button; she stays still, only her eyes follow the pointer
 (function(){
  var box=document.getElementById('stella'),card=document.getElementById('shcard');if(!box||!card)return;
   var G={L:{cx:704.0,cy:949.3,rx:126.6,ry:99.6,ix:684.8,iy:940.1,r:106.7},R:{cx:1399.5,cy:931.6,rx:118.0,ry:95.3,ix:1383.1,iy:930.1,r:105.2}};
- var MAXX=40,MAXY=36,N=2048,S=1,DOG=.86,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,mq=matchMedia('(min-width:1001px)');
+ var MAXX=40,MAXY=36,N=2048,S=1,DOG=.86,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,mq=matchMedia('(min-width:1001px) and (orientation:landscape)');
  var eyes=[].map.call(box.querySelectorAll('.sh-eye'),function(e){return {el:e,img:e.querySelector('img'),g:G[e.getAttribute('data-k')]}});
  var tgt={x:0,y:0},cur={x:0,y:0},last=0,t0=performance.now(),open=false;
  function px(v){return v*S+'px'}
  function place(){
   var w=card.clientWidth;if(!w)return;
   var h=card.clientHeight;
-  var size=mq.matches||w>h?Math.max(220,Math.min(h*.62,w*.5)):Math.min(w*.94,h*.5);
+  var size=mq.matches||w>h?Math.max(220,Math.min(h*.62,w*.5)):Math.min(w*.94,h*(h<640?.4:.5));
   box.style.width=box.style.height=size+'px';box.style.left=((w-size)/2)+'px';box.style.top=(h-size)+'px';
   S=box.clientWidth/N;
   eyes.forEach(function(e){var g=e.g,s=e.el.style,i=e.img.style;s.left=px(g.cx-g.rx);s.top=px(g.cy-g.ry);s.width=px(2*g.rx);s.height=px(2*g.ry);
@@ -898,6 +913,7 @@ body[data-view="about"]{background:#F3EADC}
 // Stella map: click Stella to see where the pets are. Los Angeles / California / United States views, like Grace's Trail.
 // No rescue names are shown anywhere (site rule): only areas, cities and counts.
 (function(){
+ var WQ=matchMedia('(min-width:1001px) and (orientation:landscape)');
  var G=window.TPGEO,DOGS=window.TP_DOGS||[],card=document.getElementById('shcard'),box=document.getElementById('stella');
  if(!G||!card||!box)return;
  var sm=document.getElementById('smap'),geo=document.getElementById('smgeo'),gz=document.getElementById('smg'),ov=document.getElementById('smov'),lk=document.getElementById('smlk');
@@ -950,9 +966,9 @@ body[data-view="about"]{background:#F3EADC}
  // stage = open area right of the panel and above Stella (on phones, the whole map box)
  function measure(){var c=card.getBoundingClientRect(),m=sm.getBoundingClientRect();
   var sw=box.getBoundingClientRect().width;
-  if(innerWidth>1000){var pr=panel.hidden?0:panel.getBoundingClientRect().right-c.left;
+  if(WQ.matches){var pr=panel.hidden?0:panel.getBoundingClientRect().right-c.left;
    stage={l:pr+36,r:c.width-Math.max(250,c.width*.17),t:118,b:c.height-sw*.88,cr:c.width-Math.max(24,c.width*.034)};}
-  else stage={l:18,r:m.width-140,t:168,b:m.height-sw*.86,cr:m.width-12};
+  else stage={l:18,r:m.width-140,t:218,b:m.height-sw*.86,cr:m.width-12};
   if(stage.b-stage.t<160)stage.b=stage.t+160;}
  function fit(v){var w=v[1][0]-v[0][0],h=v[1][1]-v[0][1],aw=stage.r-stage.l,ah=stage.b-stage.t,s=Math.min(aw/w,ah/h)*.9;
   return {s:s,x:(stage.l+stage.r)/2-s*(v[0][0]+w/2),y:(stage.t+stage.b)/2-s*(v[0][1]+h/2)}}
@@ -969,24 +985,42 @@ body[data-view="about"]{background:#F3EADC}
   ks.forEach(function(k){var p=pt(k);if(!p)return;var q=scr(p);if(q[0]<stage.l-30||q[0]>stage.r+40||q[1]<stage.t-30||q[1]>stage.b+30)return;items.push({k:k,x:q[0],y:q[1],n:pets(k).length})});
   items.sort(function(a,b){return a.y-b.y});
   // chips stacked in one tidy column on the right, joined to their dots by dashed elbow leaders
-  var gap=innerWidth>1000?42:36,y0=stage.t,ys=[];
+  var gap=WQ.matches?42:36,y0=stage.t,ys=[];
   items.forEach(function(it,i){var y=Math.max(it.y,i?ys[i-1]+gap:y0);ys.push(y)});
   var over=ys.length?ys[ys.length-1]-(stage.b+20):0;if(over>0)for(var i=ys.length-1;i>=0;i--){ys[i]-=over;if(i&&ys[i]-ys[i-1]>=gap)break;if(i)ys[i-1]=Math.min(ys[i-1],ys[i]-gap)}
+  var chL=1e9;
   items.forEach(function(it,i){
    var dot=document.createElement('button');dot.type='button';dot.className='sm-dot'+(sel===it.k?' on':'');dot.style.left=it.x+'px';dot.style.top=it.y+'px';
    dot.setAttribute('aria-label',AREA[it.k].n+', '+it.n+' pets');dot.onclick=function(){pick(it.k)};ov.appendChild(dot);
-   var ch=document.createElement('button');ch.type='button';ch.className='sm-chip'+(sel===it.k?' on':'');ch.innerHTML='<b>'+it.n+'</b>'+(innerWidth>1000?AREA[it.k].n:AREA[it.k].s);
-   ch.onclick=function(){pick(it.k)};ch.style.top=ys[i]+'px';ch.style.visibility='hidden';ov.appendChild(ch);
-   var w=ch.offsetWidth,cx=stage.cr-w;ch.style.left=cx+'px';ch.style.visibility='';
+   var ch=document.createElement('button');ch.type='button';ch.className='sm-chip'+(sel===it.k?' on':'');ch.innerHTML='<b>'+it.n+'</b>'+(WQ.matches?AREA[it.k].n:AREA[it.k].s);
+   ch.onclick=function(){pick(it.k)};ch.style.top=ys[i]+'px';ch.style.right=(sm.clientWidth-stage.cr)+'px';ov.appendChild(ch);
+   var cx=stage.cr-ch.offsetWidth;chL=Math.min(chL,cx);
    var p=document.createElementNS('http://www.w3.org/2000/svg','path'),ex=Math.max(it.x+14,Math.min(cx-16,it.x+14));
    p.setAttribute('d',Math.abs(ys[i]-it.y)<2?'M'+(it.x+12)+','+it.y+'H'+cx:'M'+it.x+','+(it.y+(ys[i]>it.y?12:-12))+'V'+ys[i]+'H'+cx);lk.appendChild(p);});
+  cities(items,chL);
   var n=level==='us'?P.length:listA(level).reduce(function(s,k){return s+pets(k).length},0);
   tag.innerHTML=VNAME[level].toUpperCase()+'<span>'+n+' PETS WAITING &middot; MORE EVERY DAY</span>';}
+ // city names printed on the map, each placed where it doesn't run into a dot, a label or another name
+ var CN={};P.forEach(function(p){if(CITY[p.city])CN[p.city]=1});
+ function nice(c){return c.replace(/(^|-)([a-z])/g,function(_,a,b){return (a?' ':'')+b.toUpperCase()})}
+ function cities(items,chL){if(level==='us')return;
+  var box=items.map(function(i){return [i.x-15,i.y-15,i.x+15,i.y+15]});
+  var big=['los-angeles','pasadena','lancaster','san-diego','fresno','sacramento','burbank'];
+  Object.keys(CN).sort(function(a,b){return (big.indexOf(a)+99)%99-(big.indexOf(b)+99)%99}).forEach(function(c){
+   if(level==='ca'&&C2A[c]&&AREA[C2A[c]].up==='lax'&&c!=='los-angeles')return;
+   var q=scr(CITY[c]);if(q[0]<8||q[1]<stage.t-20||q[1]>stage.b+24||q[0]>chL)return;
+   var t=document.createElementNS('http://www.w3.org/2000/svg','text');t.textContent=nice(c);t.setAttribute('class','cn');lk.appendChild(t);
+   var w=t.getComputedTextLength()||c.length*7.5,h=14,o=[[q[0]-20-w,q[1]],[q[0]-w/2,q[1]+25],[q[0]-w/2,q[1]-25],[q[0]+20,q[1]-9],[q[0]-18-w,q[1]+17],[q[0]-18-w,q[1]-17]],ok=null;
+   for(var i=0;i<o.length&&!ok;i++){var b=[o[i][0]-2,o[i][1]-h/2,o[i][0]+w+2,o[i][1]+h/2];
+    if(b[0]<6||b[2]>chL-6||b[1]<stage.t-26)continue;
+    if(!box.some(function(r){return b[0]<r[2]&&b[2]>r[0]&&b[1]<r[3]&&b[3]>r[1]}))ok=[o[i],b]}
+   if(!ok){t.remove();return}
+   box.push(ok[1]);t.setAttribute('x',ok[0][0]);t.setAttribute('y',ok[0][1]+4.5)})}
  function seg(){card.querySelectorAll('.sm-seg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===level)})}
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  function head(eb,h,p){return '<div class="eyebrow"><span class="tick"><svg width="12" height="12" style="color:#1B2440"><use href="#chk"/></svg></span>'+eb+'</div><h2>'+h+'</h2><p>'+p+'</p>'}
  function listA(l){return areasFor(l).filter(function(k){return l!=='la'||AREA[k].up==='lax'})}
- function panelOn(o){if(panel.hidden===!o)return;panel.hidden=!o;card.classList.toggle('picked',o);if(!card.clientWidth)seen='';else if(innerWidth>1000){measure();go(V[level])}}
+ function panelOn(o){if(panel.hidden===!o)return;panel.hidden=!o;card.classList.toggle('picked',o);if(!card.clientWidth)seen='';else if(WQ.matches){measure();go(V[level])}}
  function list(){sel=null;panelOn(false);seg();labels();}
  function pick(k){
   if(k==='ca'&&level==='us'){go(V.ca);return}
@@ -1005,12 +1039,52 @@ body[data-view="about"]{background:#F3EADC}
  sm.querySelectorAll('.sm-mseg button').forEach(function(b){b.onclick=function(){list();go(V[b.getAttribute('data-v')])}});
  var seen='';
  function show(){open=true;card.classList.remove('storied');sm.hidden=false;zoomEl.hidden=false;
-  var k=innerWidth+'x'+innerHeight;if(k!==seen){seen=k;measure();go(V[level],true);seg()}else if(location.hash!=='#map'){list();go(V.la)}
+  var k=innerWidth+'x'+innerHeight;if(k!==seen){seen=k;measure();go(V[level],true);seg()}else if(location.hash!=='#map'){list();go(V.la)}else labels();
   if(from&&location.hash==='#map'){var k2=from;from=null;pick(k2)}}
  function hide(){open=false;list();}
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(open)labels()});
  window.tpMap={show:show,hide:hide,close:list};
  document.getElementById('smclose').onclick=list;
  addEventListener('keydown',function(e){if(open&&e.key==='Escape'){if(sel)list();else if(location.hash==='#map')tpGo('')}});
+ // search: a city or area, a ZIP code, a pet's name, a breed, or just "cats"
+ var fq=document.getElementById('smq'),fr=document.getElementById('smres'),fx=document.getElementById('smqx'),hits=[];
+ function zipA(z){var p=+z.slice(0,3);
+  if(p<900||p>961)return null;if(p===912)return 'la';if(p>=913&&p<=916)return 'sfv';if(p===910||p===911||p===917||p===918)return 'sgv';if(p<=908)return 'la';
+  if(p<=921)return 'sd';if(p<=925)return 'ie';if(p<=928)return 'oc';if(p===930)return 'ven';if(p===931||p===934||p===939)return 'cc';if(p===935)return 'av';
+  if(p<=938)return 'cv';if(p<=951||p===954)return 'bay';if(/^953[27]/.test(z)&&/^9537/.test(z))return 'sie';if(p===953)return 'cv';if(p===952||p>=956&&p<=958)return 'sac';return 'oth'}
+ function mid(k){var c=(AREA[k].c||[]).filter(function(q){return CITY[q]}),x=0,y=0;c.forEach(function(q){x+=CITY[q][0];y+=CITY[q][1]});return [x/c.length,y/c.length]}
+ function near(k){var m=mid(k),b=null,bd=1e9;Object.keys(AREA).forEach(function(a){if(a==='ca'||a==='lax'||!pets(a).length)return;var q=pt(a),d=Math.hypot(q[0]-m[0],q[1]-m[1]);if(d<bd){bd=d;b=a}});return b}
+ function areaHit(k,label){var n=pets(k).length;if(n)return {k:k,t:label||AREA[k].n,s:n+' pet'+(n===1?'':'s')};
+  var b=near(k);return {k:b,t:'Closest: '+AREA[b].n,s:pets(b).length+' pets',note:'No pets in '+(label||AREA[k].n)+' yet.'}}
+ function norm(x){return String(x).toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()}
+ function find(v){var q=norm(v),o=[],note='';if(!q)return {o:o,note:note};
+  if(/^\d+$/.test(q)){if(q.length<5)return {o:o,note:'Type all 5 digits of the ZIP code.'};
+   var a=q.length===5?zipA(q):null;if(!a)return {o:o,note:q.length===5?'We are only in California for now, so nothing near '+q+' yet.':'That does not look like a ZIP code.'};
+   var h=areaHit(a,pets(a).length?null:q);return {o:[h],note:h.note||''}}
+  function hit(x){x=norm(x);return x.indexOf(q)===0||(' '+x).indexOf(' '+q)>=0}
+  var used={};
+  Object.keys(AREA).forEach(function(k){if(k==='ca'||k==='oth')return;if((hit(AREA[k].n)||hit(AREA[k].s))&&(k==='lax'||pets(k).length||q.length>3)){var h=areaHit(k==='lax'?'lax':k);if(h.note)note=h.note;if(!used[h.k]){used[h.k]=1;o.push(h)}}});
+  Object.keys(CITY).forEach(function(c){if(c==='_ca'||!hit(nice(c)))return;var k=C2A[c]||'oth';if(used[k])return;if(!pets(k).length&&q.length<4)return;used[k]=1;
+   var h=areaHit(k,pets(k).length?nice(c):nice(c));if(h.note){note=h.note;if(used['n'+h.k])return;used['n'+h.k]=1}else if(AREA[k].n!==nice(c))h.s=AREA[k].n+', '+h.s;o.push(h)});
+  var kind=/^(cat|cats|kitten|kittens|kitty)$/.test(q)?'cat':/^(dog|dogs|puppy|puppies|pup)$/.test(q)?'dog':'';
+  var L=P.filter(function(p){return kind?p.kind===kind:hit(p.d.name)});
+  if(!kind&&q.length>2)P.forEach(function(p){if(L.indexOf(p)<0&&hit(p.d.meta[0]||''))L.push(p)});
+  o=o.slice(0,4);L.slice(0,8-o.length).forEach(function(p){o.push({id:p.d.id,t:p.d.name,s:(p.d.meta[0]||p.kind)+', '+nice(p.city),img:(p.d.slides&&p.d.slides[0])||p.d.photo})});
+  if(!o.length)note='Nothing for "'+v.trim()+'" yet. Try a city, a ZIP code or a pet\'s name.';
+  return {o:o,note:note}}
+ function paintF(){var r=find(fq.value);hits=r.o;fx.hidden=!fq.value;
+  fr.hidden=!(r.o.length||r.note);
+  fr.innerHTML=(r.note?'<p>'+esc(r.note)+'</p>':'')+r.o.map(function(h,i){return '<button type="button" role="option" data-i="'+i+'">'+(h.img?'<img src="'+esc(h.img)+'" alt="">':'<i aria-hidden="true"></i>')+'<span>'+esc(h.t)+'<small>'+esc(h.s)+'</small></span></button>'}).join('');fr.scrollTop=0}
+ function choose(h){if(!h)return;fr.hidden=true;fq.blur();
+  if(h.id){sel=null;fq.value='';fx.hidden=true;showPet(h.id);return}
+  if(h.k==='lax'){list();go(V.la);return}
+  list();var t=AREA[h.k].up==='lax'?'la':'ca';level=t;seg();pick(h.k);go(V[t])}
+ fq.addEventListener('input',paintF);fq.addEventListener('focus',function(){if(fq.value)paintF()});
+ fr.addEventListener('click',function(e){var b=e.target.closest('button');if(b)choose(hits[+b.getAttribute('data-i')])});
+ document.getElementById('smform').addEventListener('submit',function(e){e.preventDefault();paintF();if(hits.length)choose(hits[0])});
+ fx.addEventListener('click',function(){fq.value='';paintF();fq.focus()});
+ document.addEventListener('pointerdown',function(e){if(!e.target.closest('.sm-find'))fr.hidden=true});
+ fq.addEventListener('keydown',function(e){if(e.key==='Escape'){e.stopPropagation();if(fr.hidden)fq.blur();else fr.hidden=true}});
  // zoom and pan, like Grace's Trail: wheel or pinch to zoom, drag to move, double-click to zoom in
  var zoomEl=document.getElementById('smzoom');
  function zoomAt(f,cx,cy){cancelAnimationFrame(anim);var s=Math.max(.5,Math.min(400,T.s*f));f=s/T.s;T={s:s,x:cx-(cx-T.x)*f,y:cy-(cy-T.y)*f};draw()}
@@ -1031,11 +1105,11 @@ body[data-view="about"]{background:#F3EADC}
 </script>
 <script>
 // one address per view, so links and the back button work:
-// (nothing) = Stella with a quiet map behind her, #map = the live map, #stella = her story, #pets #about #rescues #contact = the pages, #<pet id> = that pet
+// (nothing) = Stella with a quiet map behind her, #map = the live map, #stella = her story, #pets #contact = the pages, #<pet id> = that pet
 (function(){
- var card=document.getElementById('shcard'),TABS=['pets','about','rescues','contact'];
+ var card=document.getElementById('shcard'),TABS=['pets','contact'],PART={about:'why',why:'why',how:'how',rescues:'rescues'};
  function route(){
-  var h=decodeURIComponent(location.hash.slice(1));if(h==='how'||h==='why')h='about';var pet=(window.TP_DOGS||[]).some(function(d){return d.id===h}),v=pet?'pets':TABS.indexOf(h)>=0?h:'home';
+  var h=decodeURIComponent(location.hash.slice(1));var part=PART[h];if(part)h='contact';var pet=(window.TP_DOGS||[]).some(function(d){return d.id===h}),v=pet?'pets':TABS.indexOf(h)>=0?h:'home';
   var was=document.body.getAttribute('data-view');document.body.setAttribute('data-view',v);
   document.querySelectorAll('.hn nav a').forEach(function(a){if(a.getAttribute('href')==='#'+(h==='map'?h:v))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v==='home'&&window.tpStellaPlace)tpStellaPlace();
@@ -1047,11 +1121,13 @@ body[data-view="about"]{background:#F3EADC}
   document.querySelectorAll('.pc.me').forEach(function(c){c.classList.remove('me')});
   if(pet){var c=document.getElementById(h);if(c)c.classList.add('me')}
   scrollTo({top:0,behavior:'instant'});
+  // old links to About and For shelters land on that part of the contact page
+  if(part)document.getElementById(part).scrollIntoView({behavior:'instant'});
  }
  window.tpGo=function(h){if(h)location.hash=h;else{history.pushState(null,'',location.pathname+location.search);route()}};
  document.querySelectorAll('a[href="#top"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();tpGo('')})});
  // the background: wakes the map up, or closes her story
- card.addEventListener('click',function(e){if(e.target.closest('button,a,.st-panel,.sm-panel'))return;
+ card.addEventListener('click',function(e){if(e.target.closest('button,a,.st-panel,.sm-panel,.sm-find'))return;
   if(card.classList.contains('storymode'))tpGo('');else if(card.classList.contains('quiet'))tpGo('map')});
  addEventListener('popstate',route);addEventListener('hashchange',route);
  if('scrollRestoration' in history)history.scrollRestoration='manual';
