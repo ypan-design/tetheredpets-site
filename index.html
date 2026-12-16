@@ -553,6 +553,13 @@ body[data-view="home"] main>.sh{position:fixed;inset:0;margin:0;padding:0;overfl
 body[data-view="home"] .sh .sh-card,body[data-view="home"] .sh .sh-card.mapmode{height:100%;min-height:0;touch-action:none;-webkit-user-select:none;user-select:none}
 body[data-view="home"] .sh .st-panel{max-height:calc(100svh - 100px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
 body[data-view="home"] .sm-body,body[data-view="home"] .sm-res{touch-action:pan-y}
+/* "My story" on her sweater is the only way into her story; the rest of her is part of the background */
+.sh .sh-hit{inset:88% auto auto 51.6%;transform:translate(-50%,-50%);box-sizing:border-box;min-height:40px;padding:0 21px;display:grid;place-items:center;border-radius:999px;background:#fff;color:var(--ink);font:600 13.6px/1 'Fredoka',sans-serif;white-space:nowrap;box-shadow:0 14px 28px -12px rgba(7,9,26,.6);transition:background .2s}
+.sh .sh-hit::after{content:"";position:absolute;inset:-6px}
+.sh .sh-hit:hover{background:var(--sun)}
+.sh .sh-hit:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.sh .sh-stella.story .sh-hit{display:none}
+@media (max-height:600px){.sh .sh-hit{min-height:34px;padding:0 16px;font-size:12px}}
 /* ==== /Landing = Stella in front of the map ==== */
 </style>
 </head>
@@ -581,7 +588,7 @@ body[data-view="home"] .sm-body,body[data-view="home"] .sm-res{touch-action:pan-
   <div class="sh-card mapmode quiet" id="shcard">
 
    <h1 class="sr">Tethered Pets: meet adoptable rescue dogs and cats and follow their stories home</h1>
-   <p class="sh-tip" id="shtip"><span>TAP STELLA FOR HER STORY</span><span>TAP THE MAP TO FIND PETS NEAR YOU</span></p>
+   <p class="sh-tip" id="shtip"><span>TAP ANYWHERE TO FIND PETS NEAR YOU</span></p>
 
    <div class="sm-find" id="smfind">
     <div class="sm-res" id="smres" role="listbox" aria-label="Search results" hidden></div>
@@ -605,7 +612,7 @@ body[data-view="home"] .sm-body,body[data-view="home"] .sm-res{touch-action:pan-
      <div class="sh-eye" data-k="L"><img src="assets/irisL.png" alt=""></div>
      <div class="sh-eye" data-k="R"><img src="assets/irisR.png" alt=""></div>
     </div>
-    <button type="button" class="sh-hit" id="sthit" aria-label="Stella. Hear her story"></button>
+    <button type="button" class="sh-hit" id="sthit" aria-label="My story: read about Stella">My story</button>
     <div class="sh-cuts" id="stcuts" aria-hidden="true">
      <img src="assets/story_s1.jpg" alt="" loading="lazy" width="1200" height="1200">
      <img src="assets/story_s2.jpg" alt="" loading="lazy" width="1200" height="1200">
@@ -784,18 +791,18 @@ body[data-view="home"] .sm-body,body[data-view="home"] .sm-res{touch-action:pan-
  SL.forEach(function(_,i){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Part '+(i+1));d.onclick=function(){go(i)};dots.appendChild(d)});
  function go(i){k=(i+SL.length)%SL.length;imgs.forEach(function(m,j){m.classList.toggle('on',j===k)});H.textContent=SL[k][0];P.innerHTML=SL[k][1];C.textContent=(k+1)+' / '+SL.length;
   [].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===k)});}
- function show(){if(open)return;open=true;imgs.forEach(function(m){m.loading='eager'});box.classList.add('story');card.classList.add('storymode');panel.hidden=false;hit.setAttribute('aria-label','Next part of her story');go(0);place();}
- function hide(){if(!open)return;open=false;box.classList.remove('story');card.classList.remove('storymode');imgs.forEach(function(m){m.classList.remove('on')});panel.hidden=true;hit.setAttribute('aria-label','Stella. Hear her story');last=0;place();}
+ function show(){if(open)return;open=true;imgs.forEach(function(m){m.loading='eager'});box.classList.add('story');card.classList.add('storymode');panel.hidden=false;go(0);place();}
+ function hide(){if(!open)return;open=false;box.classList.remove('story');card.classList.remove('storymode');imgs.forEach(function(m){m.classList.remove('on')});panel.hidden=true;last=0;place();}
  addEventListener('load',function(){setTimeout(function(){imgs.forEach(function(m){m.loading='eager'})},2500)});
  window.tpStory={show:show,hide:hide};
  var swiped=false;
- hit.onclick=function(){if(swiped){swiped=false;return}if(!open)tpGo('stella');else if(k===SL.length-1)tpGo('');else go(k+1)};
+ hit.onclick=function(){tpGo('stella')};
  document.getElementById('stx').onclick=function(){tpGo('')};
  document.getElementById('stnext').onclick=function(){go(k+1)};
  document.getElementById('stprev').onclick=function(){go(k-1)};
  addEventListener('keydown',function(e){if(!open)return;if(e.key==='Escape')tpGo('');if(e.key==='ArrowRight')go(k+1);if(e.key==='ArrowLeft')go(k-1)});
- var sx=null;box.addEventListener('touchstart',function(e){if(open)sx=e.touches[0].clientX;swiped=false},{passive:true});
- box.addEventListener('touchend',function(e){if(open&&sx!=null){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50){swiped=true;setTimeout(function(){swiped=false},400);go(k+(d<0?1:-1))}}sx=null},{passive:true});
+ var sx=null;card.addEventListener('touchstart',function(e){if(open)sx=e.touches[0].clientX;swiped=false},{passive:true});
+ card.addEventListener('touchend',function(e){if(open&&sx!=null){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50){swiped=true;setTimeout(function(){swiped=false},400);go(k+(d<0?1:-1))}}sx=null},{passive:true});
 })();
 </script>
 <div id="tp_gt"></div>
@@ -1132,9 +1139,9 @@ body[data-view="home"] .sm-body,body[data-view="home"] .sm-res{touch-action:pan-
  }
  window.tpGo=function(h){if(h)location.hash=h;else{history.pushState(null,'',location.pathname+location.search);route()}};
  document.querySelectorAll('a[href="#top"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();tpGo('')})});
- // the background: wakes the map up, or closes her story
+ // everywhere except the "My story" button opens the map
  card.addEventListener('click',function(e){if(e.target.closest('button,a,.st-panel,.sm-panel,.sm-find'))return;
-  if(card.classList.contains('storymode'))tpGo('');else if(card.classList.contains('quiet'))tpGo('map')});
+  if(card.classList.contains('storymode')||card.classList.contains('quiet'))tpGo('map')});
  addEventListener('popstate',route);addEventListener('hashchange',route);
  if('scrollRestoration' in history)history.scrollRestoration='manual';
  // iPhone and iPad: a finger on the landing page never drags the page itself, only the map, the menu or a panel's own list
