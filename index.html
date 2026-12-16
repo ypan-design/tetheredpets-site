@@ -495,7 +495,7 @@ body[data-view="about"]{background:#F3EADC}
 .pone .note,.pone #pets .kicker,.pone #pets h2,.pone #pets .lede,.pone .pets-src,.pone .pc-all,.pone .pc:not(.me){display:none!important}
 .pone #pets{padding-top:22px}
 .pone .pgrid{display:block}
-.pone .pc.me{display:flex;max-width:980px;margin:0 auto}
+.pone .pc.me{display:flex;max-width:980px;margin:0 auto;scroll-margin-top:200px}
 .pone-b{color:var(--ink);font:600 16px/1 'Fredoka',sans-serif;text-decoration:none;padding:14px 4px;margin-bottom:8px}
 .pone .pone-b{display:inline-block}
 .pone .pone-all{display:table;margin:26px auto 0}
@@ -825,7 +825,7 @@ body[data-view="about"]{background:#F3EADC}
   ph.innerHTML='<svg shape-rendering="crispEdges" aria-hidden="true"><use href="#'+(d.kind==='cat'?'cat':'dog')+'"/></svg>';
   var b=el('div','pc-b');
   if(car&&d.photo){b.appendChild(el('p','pc-cr','Photos via Petfinder'))}
-  else if(d.photo){var im=new Image();im.alt=d.name+', an adoptable '+(d.kind==='cat'?'cat':'dog');im.loading='lazy';im.referrerPolicy='no-referrer';im.onload=function(){ph.appendChild(im);b.appendChild(el('p','pc-cr','Photo via Petfinder'))};im.src=d.photo}
+  else if(d.photo){var im=new Image();im.alt=d.name+', an adoptable '+(d.kind==='cat'?'cat':'dog');im.loading='lazy';im.referrerPolicy='no-referrer';im.onerror=function(){im.remove()};im.src=d.photo;ph.appendChild(im);b.appendChild(el('p','pc-cr','Photo via Petfinder'))}
   if(d.pair)ph.appendChild(el('span','pc-pair',d.pair));
   b.appendChild(el('h3','',d.name));
   var m=el('div','pc-meta');d.meta.forEach(function(x){m.appendChild(el('span','',x))});b.appendChild(m);
